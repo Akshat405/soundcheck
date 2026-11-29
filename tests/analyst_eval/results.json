@@ -1,0 +1,622 @@
+{
+ "summary": {
+  "ran_at": "2026-11-29T10:53:01.931Z",
+  "analyst_model": "claude-opus-5-5",
+  "judge_model": "claude-haiku-5-5",
+  "overall": {
+   "n": 50,
+   "correct": 50,
+   "partial": 0,
+   "incorrect": 0
+  },
+  "by_category": {
+   "count": {
+    "n": 7,
+    "correct": 7,
+    "partial": 0,
+    "incorrect": 0
+   },
+   "as_of": {
+    "n": 9,
+    "correct": 9,
+    "partial": 0,
+    "incorrect": 0
+   },
+   "population": {
+    "n": 6,
+    "correct": 6,
+    "partial": 0,
+    "incorrect": 0
+   },
+   "calculation": {
+    "n": 8,
+    "correct": 8,
+    "partial": 0,
+    "incorrect": 0
+   },
+   "comparison": {
+    "n": 5,
+    "correct": 5,
+    "partial": 0,
+    "incorrect": 0
+   },
+   "target": {
+    "n": 3,
+    "correct": 3,
+    "partial": 0,
+    "incorrect": 0
+   },
+   "data_quality": {
+    "n": 3,
+    "correct": 3,
+    "partial": 0,
+    "incorrect": 0
+   },
+   "cannot_answer": {
+    "n": 6,
+    "correct": 6,
+    "partial": 0,
+    "incorrect": 0
+   },
+   "evidence_vs_assumption": {
+    "n": 3,
+    "correct": 3,
+    "partial": 0,
+    "incorrect": 0
+   }
+  },
+  "median_seconds": 10.9
+ },
+ "results": [
+  {
+   "id": "q01",
+   "category": "count",
+   "question": "How many sponsor brands are we tracking in total?",
+   "expected": "There are 180 distinct sponsor brands in the data.",
+   "answer": "On the latest data (through 20 Apr 2025), we're tracking **180 sponsor brands**. All 180 come from the original workbook, and none have been added in the app.\n\nHow those 180 break down (each line counts brands):\n\n| Population | Brands |\n|---|---|\n| Brands being tracked | 180 |\n| Contacted at least once (outreach, introduction or inbound) | 180 (all of them) |\n| Currently marked qualified | 60 (33%) |\n| With a confirmed partnership | 24 (13%) |\n\nEvery brand we track has been contacted at least once. These are brand counts. Outreach attempts and contacts are counted separately and are larger numbers.",
+   "lookups": 1,
+   "seconds": 7,
+   "grade": "correct",
+   "reason": "The analyst's headline figure of 180 sponsor brands matches the expected distinct brand count, and the extra breakdown does not contradict it or replace the headline."
+  },
+  {
+   "id": "q02",
+   "category": "count",
+   "question": "How many sponsor contacts do we have on file?",
+   "expected": "We have 270 contacts on file across 180 brands (90 brands have two contacts and 90 have one).",
+   "answer": "On the latest data, through 20 Apr 2025, we have **270 sponsor contacts** on file. Each has its own contact ID, so there are no duplicates. They cover 180 brands, which is every brand we've researched.\n\n- **Contacted at least once:** 202 of 270 contacts (75%).\n- **Never contacted:** 68 contacts.\n\nA contact is a person at a brand, which is different from a brand or an outreach attempt. Some contacts share a name, but no two share an ID, so the count above goes by ID.",
+   "lookups": 1,
+   "seconds": 7,
+   "grade": "correct",
+   "reason": "The answer states the expected 270 distinct contacts on file, and also gives the alternative reading (202 contacted at least once) clearly labelled, with the 180-brand context matching the expected answer."
+  },
+  {
+   "id": "q03",
+   "category": "count",
+   "question": "How many outreach attempts did we log in total across all sponsor campaigns?",
+   "expected": "370 attempts were logged: 322 outbound outreach messages, 30 introductions received and 18 inbound partner-form submissions.",
+   "answer": "On the latest data (through 20 Apr 2025), **370 attempts** are logged across all six sponsor campaigns. Each repeated stable ID is counted once.\n\nNot all 370 are outreach we sent. **322 are outbound sends** (email and LinkedIn). The other 48 started on the brand's side: 30 were introductions and 18 came in through the web interest form.\n\n| Campaign | Channel | Attempts | Outbound sent |\n|---|---|---|---|\n| SC01 Brand Discovery Email | email | 224 | 224 |\n| SC03 Brand Leader LinkedIn | linkedin | 54 | 54 |\n| SC06 Past Conversation Revival | email | 44 | 44 |\n| SC05 Creator Network Referrals | introduction | 21 | 0 |\n| SC04 Partner Interest Form | web_inbound | 18 | 0 |\n| SC02 Warm Partner Introductions | introduction | 9 | 0 |\n| **Total** | | **370** | **322** |\n\nAttempts don't equal brands or people. Those 370 attempts reached **180 distinct brands** and **202 distinct contacts**. Contacting the same brand again counts as a new attempt, which is why the brand count is much lower.",
+   "lookups": 1,
+   "seconds": 8.2,
+   "grade": "correct",
+   "reason": "The answer states the expected total of 370 attempts, correctly breaks it into 322 outbound, 30 introductions and 18 inbound form submissions, and also gives the 322 outbound alternative reading clearly labelled."
+  },
+  {
+   "id": "q04",
+   "category": "count",
+   "question": "How many replies did we get, and how do they break down by classification?",
+   "expected": "131 replies: 79 positive, 44 neutral, 7 not interested and 1 wrong contact.",
+   "answer": "On the latest data (through 20 Apr 2025), we got **131 replies**. Each one is on a different outreach attempt, so 131 of 370 attempts got a reply (35%). They came from **109 distinct brands** (125 contacts).\n\n| Classification | Replies | Share of replies | Brands |\n|---|---|---|---|\n| Positive | 79 | 60.3% | 74 |\n| Neutral | 44 | 33.6% | 34 |\n| Not interested | 7 | 5.3% | 7 |\n| Wrong contact | 1 | 0.8% | 1 |\n| **Total** | **131** | 100% | **109** |\n\nThings to know when reading this:\n- **The brand counts overlap.** Some brands replied more than once with different classifications, so the brand column adds up to 116, not 109. 74 brands sent at least one positive reply.\n- **48 of the 131 replies came from warm sources:** introductions and inbound form requests (SC02 9, SC04 18, SC05 21). Every warm attempt has a reply, so warm replies push up the overall reply rate. Cold email and LinkedIn account for the other 83 replies, from 322 outbound attempts (SC01 38, SC03 33, SC06 12).\n- **A reply is not qualification.** 74 brands replied positively, and separately 60 brands have \"qualified\" as their current status. Those are two different records.\n- **Opt-outs are counted separately.** There were 7 opt-outs, and none of them are in the 131.",
+   "lookups": 2,
+   "seconds": 11,
+   "grade": "correct",
+   "reason": "The answer states 131 replies with the exact breakdown 79 positive, 44 neutral, 7 not interested, and 1 wrong contact, matching all key numbers and the expected answer."
+  },
+  {
+   "id": "q05",
+   "category": "count",
+   "question": "How many sponsor meetings were actually held?",
+   "expected": "60 meetings were held (60 were booked, so every booked meeting took place).",
+   "answer": "On the latest data (through 20 Apr 2025), **60 sponsor meetings were held**, with 60 different brands.\n\nI counted this a few ways and every count gives 60:\n- **Meeting-held events** (with duplicate imports counted once): 60\n- **Outreach attempts that led to a held meeting**: 60\n- **Brands met**: 60, so each brand that met had exactly one meeting\n- **Meetings booked**: 60, so every booked meeting is also recorded as held, with no no-shows logged\n\nA held meeting is not the same as a qualified brand or a deal. Those are tracked separately.",
+   "lookups": 1,
+   "seconds": 7.5,
+   "grade": "correct",
+   "reason": "The analyst states 60 meetings held, matching the expected figure, and its supporting counts (60 booked, 60 brands) are consistent with the expected answer's note that every booked meeting took place."
+  },
+  {
+   "id": "q06",
+   "category": "count",
+   "question": "How many contacts have opted out of further outreach?",
+   "expected": "7 opt-outs were recorded, from 7 different contacts at 7 brands, all in Brand Discovery Email; an opt-out applies to the contact, not the whole brand.",
+   "answer": "On the latest data, through 20 Apr 2025, **7 contacts** have opted out of further outreach.\n\n- Each one is a different contact at a different brand. There is one opt-out event per contact and per outreach attempt, so you get 7 whichever way you count it. The dashboard's opt-out number is also 7.\n- All 7 came from **SC01 Brand Discovery Email**, between 1 Feb and 20 Mar 2025. None came from any other campaign.\n- The workbook doesn't record why anyone opted out. Opting out is recorded per contact, so it doesn't stop outreach to other contacts at the same brand.",
+   "lookups": 2,
+   "seconds": 9.3,
+   "grade": "correct",
+   "reason": "The analyst states 7 contacts opted out, matching the expected figure, and correctly notes they are all different contacts at different brands, all from SC01 Brand Discovery Email, with the opt-out applying per contact rather than per brand."
+  },
+  {
+   "id": "q07",
+   "category": "count",
+   "question": "How many partnership opportunities do we have, and what stage is each at now?",
+   "expected": "58 opportunities: 24 partner confirmed, 8 negotiating, 6 proposal sent, 6 contacted, 6 prospecting, 7 lost and 1 withdrawn.",
+   "answer": "On the latest data (through 20 Apr 2025) there are **58 opportunities across 57 brands**. Beardo has two: its main deal is confirmed and its add-on sampling activation was lost. 24 are confirmed, 26 are still open and 8 are closed without a deal.\n\n| Current stage | Opps | Value (₹) | Avg days in stage |\n|---|---|---|---|\n| Partner confirmed | 24 | 22,40,000 confirmed | 43 |\n| Negotiating | 8 | 7,20,000 proposed | 42 |\n| Proposal sent | 6 | 3,30,000 proposed | 46 |\n| Contacted | 6 | 2,40,000 proposed | 57 |\n| Prospecting | 6 | 1,50,000 proposed | 67 |\n| Lost | 7 | 7,80,000 was proposed | 42 |\n| Withdrawn | 1 | 80,000 was proposed | 31 |\n\n**Each opportunity by stage:**\n- **Confirmed (24):** Beardo, Juniper Foods, Mosaic Mobility, Harbor Beverages, Maple Devices, the 10 Aster brands (Pantry, Studio, Devices, Active, Learning, Living, Collective, Wellness, Threads, Works) and 9 Bramble brands (Pantry, Studio, Devices, Active, Learning, Living, Collective, Wellness, Threads). 21 are cash deals worth ₹20.0L and 3 are in-kind worth ₹1.4L (Harbor Beverages, Bramble Collective, Bramble Wellness). Confirmed value is the amount each partner reported. It is not cash received; that only shows up in the invoices ledger.\n- **Negotiating (8):** Bramble Works, Cedar Pantry, Cedar Living, Daybreak Pantry, Daybreak Living, Evergreen Pantry, Evergreen Living, Fable Pantry\n- **Proposal sent (6):** Cedar Learning, Cedar Works, Daybreak Learning, Daybreak Works, Evergreen Learning, Evergreen Works\n- **Contacted (6):** Cedar Active, Cedar Threads, Daybreak Active, Daybreak Threads, Evergreen Active, Evergreen Threads\n- **Prospecting (6):** Cedar Devices, Cedar Wellness, Daybreak Devices, Daybreak Wellness, Evergreen Devices, Evergreen Wellness\n- **Lost (7):** Beardo's add-on sampling activation, Cedar Studio, Cedar Collective, Daybreak Studio, Daybreak Collective, Evergreen Studio, Evergreen Collective\n- **Withdrawn (1):** Cobalt Learning. It was confirmed at one point and then withdrawn on 20 Mar, so 25 opportunities have ever been confirmed but only 24 are confirmed now.\n\n**Worth noting:**\n- **Open pipeline:** the 26 open deals add up to ₹14.4L proposed.\n- **Stale deals:** nothing has moved stage in at least 17 days, and the festival ended on 13 Apr, so the open deals look stalled. Evergreen Living has been negotiating for 73 days and Cedar Wellness has been prospecting for 89.\n- **Which campaigns the deals came from:** every confirmed deal came from Warm Partner Introductions, Creator Network Referrals or the Partner Interest Form. Every open deal came from Brand Discovery Email, Brand Leader LinkedIn or Past Conversation Revival. That's only an association. It doesn't prove the campaigns caused the results.\n- **Missing from the data:** why deals were lost or stalled.",
+   "lookups": 2,
+   "seconds": 19.1,
+   "grade": "correct",
+   "reason": "The answer gives the expected total of 58 and the exact stage breakdown (24 confirmed, 8 negotiating, 6 proposal sent, 6 contacted, 6 prospecting, 7 lost, 1 withdrawn), and the extra detail is internally consistent with those figures."
+  },
+  {
+   "id": "q08",
+   "category": "as_of",
+   "question": "How many brands were qualified as of 1 February 2025?",
+   "expected": "9 brands were qualified at the end of 1 February 2025.",
+   "answer": "**As of 1 Feb 2025, 9 brands were qualified.** That's each brand's latest qualification status on or before the end of that day, with each brand counted once.\n\nOf the 52 brands researched by that date:\n\n| Status | Brands |\n|---|---|\n| Qualified | 9 |\n| Engaged | 4 |\n| Unqualified | 4 |\n| Unreviewed | 35 |\n| Dormant | 0 |\n\nThe goal in force then (\"Sponsor launch plan\") was 40 qualified brands, so 9 is 23% of the goal (9 ÷ 40).",
+   "lookups": 2,
+   "seconds": 6.3,
+   "grade": "correct",
+   "reason": "The analyst states the expected figure of 9 qualified brands as of 1 Feb 2025 using the specified definition (latest qualification version effective on or before end of that day), and the extra status breakdown and goal percentage do not contradict it."
+  },
+  {
+   "id": "q09",
+   "category": "as_of",
+   "question": "By the end of 14 Feb 2025, how many partnerships were confirmed and what was the confirmed value?",
+   "expected": "2 partnerships were confirmed by the end of 14 February 2025, with a reported confirmed value of INR 170,000 (one of them was confirmed on 14 Feb itself).",
+   "answer": "At the end of 14 Feb 2025, **2 partnerships were confirmed, with a total confirmed value of ₹1,70,000**. Both were cash deals with two different brands.\n\n| Opportunity | Brand | Type | Confirmed value | Confirmed on |\n|---|---|---|---|---|\n| O003 | Juniper Foods | cash | ₹1,20,000 | 12 Feb 2025 |\n| O008 | Aster Pantry | cash | ₹50,000 | 14 Feb 2025 |\n\n- No deal had been confirmed and then withdrawn by that date. One other opportunity had been lost. Both deals are still confirmed on the latest data.\n- ₹1,70,000 is the value reported on the deals, not money collected. The collections ledger shows no cash received for these deals as of 14 Feb (₹0).",
+   "lookups": 2,
+   "seconds": 7.4,
+   "grade": "correct",
+   "reason": "The answer states 2 confirmed partnerships and a confirmed value of ₹1,70,000 (=170,000) as of end of 14 Feb 2025, matching the expected figures, with the 14 Feb confirmation correctly reflected in the table."
+  },
+  {
+   "id": "q10",
+   "category": "as_of",
+   "question": "How many confirmed partnerships did we have as of 1 March 2025, and what were they worth?",
+   "expected": "10 confirmed partnerships worth INR 915,000 in reported value as of the end of 1 March 2025; that includes a deal that was withdrawn later in March, because the withdrawal had not happened yet.",
+   "answer": "As of 1 Mar 2025 we had **10 confirmed partnerships worth ₹9,15,000 in total** in reported value. That splits into ₹8,15,000 cash and ₹1,00,000 in-kind at face value. That's 10 of the 20 partnerships the \"Sponsor launch plan\" target asks for (50%).\n\n| Opp | Brand | Type | Confirmed on | Value |\n|---|---|---|---|---|\n| O003 | Juniper Foods | cash | 12 Feb | ₹1,20,000 |\n| O008 | Aster Pantry | cash | 14 Feb | ₹50,000 |\n| O009 | Aster Studio | cash | 17 Feb | ₹65,000 |\n| O005 | Harbor Beverages | in-kind | 18 Feb | ₹1,00,000 |\n| O010 | Aster Devices | cash | 20 Feb | ₹80,000 |\n| O011 | Aster Active | cash | 23 Feb | ₹95,000 |\n| O006 | Cobalt Learning | cash | 25 Feb | ₹80,000 |\n| O012 | Aster Learning | cash | 26 Feb | ₹1,10,000 |\n| O013 | Aster Living | cash | 1 Mar | ₹1,25,000 |\n| O007 | Maple Devices | cash | 1 Mar | ₹90,000 |\n\n- **Counting:** Each partnership is one opportunity whose latest stage on 1 Mar was partner_confirmed. Nothing confirmed before that date had been lost or withdrawn by then, so the current count and the ever-confirmed count are both 10.\n- **Two confirmed on the cut-off day:** O013 and O007 were both confirmed on 1 Mar itself. They count because a date includes the whole day.\n- **This is signed value, not cash:** No payment was recorded against any of these deals as of 1 Mar (₹0 received).\n- **After 1 Mar:** Cobalt Learning (O006, ₹80,000) was withdrawn on 20 Mar. The other nine are still confirmed with the same values.",
+   "lookups": 3,
+   "seconds": 13.7,
+   "grade": "correct",
+   "reason": "The answer states 10 confirmed partnerships worth ₹9,15,000 (₹915,000) as of 1 March, matching the expected figures, and correctly keeps the Cobalt Learning deal, withdrawn on 20 March, in the 1 March count."
+  },
+  {
+   "id": "q11",
+   "category": "as_of",
+   "question": "What was the open pipeline value as of 1 March 2025?",
+   "expected": "Open pipeline stood at INR 1,390,000 across 23 open opportunities at the end of 1 March 2025.",
+   "answer": "As of 1 Mar 2025 (end of day), the open pipeline was **₹13.9L (₹13,90,000)**, spread across **23 open opportunities**.\n\nIt's the total proposed value of every opportunity whose latest stage on that date was not confirmed, lost or withdrawn:\n\n| Stage | Opportunities | Proposed value |\n|---|---|---|\n| Prospecting | 9 | ₹4,50,000 |\n| Contacted | 5 | ₹2,65,000 |\n| Proposal sent | 7 | ₹4,95,000 |\n| Negotiating | 2 | ₹1,80,000 |\n| **Open total** | **23** | **₹13,90,000** |\n\nThe other 13 of the 36 opportunities on that date were closed and aren't counted above. 10 were partner_confirmed (₹9.15L proposed value) and 3 were lost (₹3.75L).\n\nOnly 9 of the 23 open deals had reached proposal_sent or negotiating, worth ₹6.75L. The other ₹7.15L was still at prospecting or contacted. The data has no deal probabilities, so this is the face value of the proposals, not a forecast of what will close.",
+   "lookups": 2,
+   "seconds": 12.1,
+   "grade": "correct",
+   "reason": "The answer states the expected open pipeline of ₹13,90,000 (1,390,000) across 23 open opportunities as of 1 Mar 2025, matching the key numbers, with a consistent stage breakdown and no contradictory headline figure."
+  },
+  {
+   "id": "q12",
+   "category": "as_of",
+   "question": "Which sponsor target plan was in force on 14 March 2025, and what were its goals?",
+   "expected": "The Sponsor launch plan was in force: 40 qualified brands and 20 confirmed partnerships.",
+   "answer": "On 14 March 2025 the **Sponsor launch plan** was in force. It took effect on 15 Jan 2025 at 09:00, and its goals were:\n\n- **40 qualified brands**\n- **20 confirmed partnerships**\n\nThe plan changed the next morning. The **Sponsor revised plan** took effect on 15 Mar 2025 at 09:00 and raised the goals to 55 qualified brands and 28 confirmed partnerships. Any comparison against targets for 14 March or earlier should use the launch-plan goals.\n\nThe workbook sets only those two count goals. The app also shows value and cash goals for that date, but these are planning figures the app calculates, not sourced targets:\n\n- **Signed value goal: ₹18,00,000** (20 partnerships × an assumed ₹90,000 average deal)\n- **Cash collected goal: ₹14,40,000** (80% of the signed value goal)",
+   "lookups": 2,
+   "seconds": 5.1,
+   "grade": "correct",
+   "reason": "The answer identifies the Sponsor launch plan as in force on 14 March 2025 and states the expected goals of 40 qualified brands and 20 confirmed partnerships, with the later revised plan correctly placed after the cutoff."
+  },
+  {
+   "id": "q13",
+   "category": "as_of",
+   "question": "As of 14 March 2025, how far were we from the sponsor goals that applied at the time?",
+   "expected": "Against the Sponsor launch plan, we had 53 qualified brands versus a goal of 40 (13 ahead) and 17 confirmed partnerships versus a goal of 20 (3 short).",
+   "answer": "As of 14 Mar 2025, we were **3 signed partnerships short** of the goal in force and **13 qualified brands ahead** of it.\n\nThe goals in force were the workbook's \"Sponsor launch plan\" (effective 15 Jan 2025): 40 qualified brands and 20 confirmed partnerships.\n\n| Goal (Sponsor launch plan) | Goal | Actual on 14 Mar | Gap |\n|---|---|---|---|\n| Qualified brands (latest status = qualified) | 40 | 53 | **13 over** (133%) |\n| Confirmed partnerships (latest stage = partner_confirmed) | 20 | 17 | **3 short** (17 of 20, 85%) |\n\n- **Partnerships:** none of the 17 had been lost or withdrawn by that date. There were 29 open opportunities, worth ₹17.65L in proposed value. 13 of them, worth ₹5.75L, hadn't moved in over 14 days. The festival was 29 days away.\n- **Qualified brands:** this counts brands whose latest status was qualified on 14 Mar. It isn't the same as replies (90 brands replied) or meetings (51 brands met).\n\n**The goals changed the next morning.** At 09:00 on 15 Mar the workbook switches to a \"Sponsor revised plan\" of 55 qualified brands and 28 partnerships. On 14 Mar's numbers, that would have been 2 qualified brands short (53 of 55) and 11 partnerships short (17 of 28).\n\n**Value and cash goals are app planning figures, not workbook targets.** The app sets them as the partnership goal × an assumed ₹90,000 average deal, with cash at 80% of that:\n- **Signed value:** ₹15,05,000 against an app goal of ₹18,00,000, so ₹2,95,000 short. Of the signed value, ₹13.25L was cash deals and ₹1.80L in-kind.\n- **Cash collected:** no receipt is recorded against the ₹14,40,000 app goal. Nothing had been invoiced, and signed value isn't money received.\n\nThe dashboard's model projected about 29.8 signed by festival day (range 27 to 33). That would clear both the launch goal of 20 and the revised goal of 28, but it's a model estimate, not a measured result.",
+   "lookups": 2,
+   "seconds": 12.4,
+   "grade": "correct",
+   "reason": "The answer gives the expected figures against the Sponsor launch plan in force on 14 Mar (53 vs 40, 13 ahead; 17 vs 20, 3 short), and the extra revised-plan and value/cash material is clearly labelled and does not displace the headline numbers."
+  },
+  {
+   "id": "q14",
+   "category": "as_of",
+   "question": "As of 15 March 2025, which target plan applied and what was the gap to each goal?",
+   "expected": "The Sponsor revised plan applied from that morning (goals 55 qualified brands and 28 confirmed partnerships): we had 55 qualified brands, exactly on goal, and 17 confirmed partnerships, 11 short.",
+   "answer": "As of 15 March 2025, the **Sponsor revised plan** applied. It took effect at 09:00 that day and replaced the Sponsor launch plan (40 qualified brands, 20 partnerships), which had been in force since 15 Jan. Against the revised plan, the qualified-brands goal was exactly met and signed partnerships were 11 short.\n\n**Sourced goals (from the workbook)**\n\n| Goal | Target | Actual on 15 Mar | Gap |\n|---|---|---|---|\n| Qualified brands (latest status = qualified) | 55 | 55 | 0, met |\n| Confirmed partnerships (latest stage = partner_confirmed) | 28 | 17 | 11 short (61% of goal) |\n\n**App-derived planning figures (not sourced targets)**\n\nThe app sets the value goal as the partnerships goal × an assumed ₹90,000 average deal. It sets the cash goal at 80% of the value goal.\n\n| Goal | Target | Actual | Gap |\n|---|---|---|---|\n| Signed value | ₹25,20,000 | ₹15,05,000 (₹13.25L cash + ₹1.80L in-kind) | ₹10,15,000 |\n| Cash collected | ₹20,16,000 | ₹0 | ₹20,16,000 |\n\nNo receipt is recorded in the collections ledger on that date, and nothing has been invoiced. Signed value is the reported deal amount, not money collected.\n\n**Context:**\n- **Under the old plan:** qualified brands would already have passed their goal (55 vs 40), and partnerships would have been 3 short (17 vs 20). The revision raised the partnerships goal by 8.\n- **Projection:** The dashboard's projection model put festival day (28 days away) at about 30.5 signed partnerships, with a range of 28 to 33. That would close the 11-deal gap. This is a model output, not a measured figure. It leans on the introduction and inbound campaigns, which accounted for 16 of the 17 signed deals.",
+   "lookups": 2,
+   "seconds": 10.9,
+   "grade": "correct",
+   "reason": "The answer identifies the Sponsor revised plan as applying, reports 55 qualified brands exactly on the 55 goal, and 17 confirmed partnerships 11 short of the 28 goal. The extra value and cash figures are clearly labelled as app-derived and do not displace the headline numbers."
+  },
+  {
+   "id": "q15",
+   "category": "as_of",
+   "question": "What was the confirmed partnership value as of 31 March 2025?",
+   "expected": "Reported confirmed value was INR 2,090,000 from 23 confirmed partnerships at the end of 31 March 2025; the deal withdrawn on 20 March no longer counts and the one confirmed on 31 March does.",
+   "answer": "As of 31 Mar 2025, confirmed partnership value was **₹20.9L (₹20,90,000)** across **23 partnerships**. A partnership counts if its latest stage on that date was partner_confirmed.\n\n| Type | Value |\n|---|---|\n| Cash | ₹18,50,000 |\n| In-kind (face value) | ₹2,40,000 |\n| **Total** | **₹20,90,000** |\n\n- **Withdrawn deal not included:** 24 deals had been confirmed at some point by then. The 24th, Cobalt Learning (O006), was confirmed on 25 Feb but changed to withdrawn on 20 Mar, so it isn't in the total.\n- **No cash received yet:** this is the value the team reported for signed deals. The invoices ledger shows no payment received on or before 31 Mar.\n- **Since then:** on the latest data (through 20 Apr), it has grown to 24 partnerships worth ₹22.4L.",
+   "lookups": 2,
+   "seconds": 10,
+   "grade": "correct",
+   "reason": "The answer states the expected ₹20,90,000 (2,090,000) across 23 partnerships as of 31 March 2025, correctly excludes the withdrawn Cobalt Learning deal, and labels the later ₹22.4L figure as not the as-of-31-March value."
+  },
+  {
+   "id": "q16",
+   "category": "as_of",
+   "question": "On 11 April 2025, the day before the festival, what was the open pipeline value and how much had been confirmed?",
+   "expected": "Open pipeline was INR 1,440,000 across 26 open opportunities, and 24 partnerships were confirmed with a reported value of INR 2,240,000.",
+   "answer": "On 11 Apr 2025, the open pipeline was **₹14.4L (₹14,40,000) across 26 open opportunities**, and **₹22.4L (₹22,40,000) had been confirmed across 24 partnerships**, one per brand.\n\n| As of end of 11 Apr 2025 | Value | Count |\n|---|---|---|\n| Open pipeline (proposed value of open opportunities) | ₹14,40,000 | 26 opportunities |\n| Confirmed (latest stage is partner_confirmed) | ₹22,40,000 | 24 partnerships |\n| – of which cash | ₹20,00,000 | |\n| – of which in-kind (face value) | ₹2,40,000 | |\n| Cash received (invoices ledger) | ₹0 | no receipt recorded |\n\n- **Confirmed is not the same as collected.** The ₹22.4L is the value the partners agreed to. The invoices ledger has no invoices and no receipts recorded on or before that date, so nothing in the data shows any of it was paid.\n- **One deal dropped out:** 25 opportunities had reached partner_confirmed by 11 Apr, but one was later withdrawn before that date. The 24 counts only the deals still confirmed on that day.\n- **Against target:** 24 of the 28-partnership goal (86%). The signed-value goal of ₹25.2L is a planning figure worked out in the app, not a target from the workbook. Confirmed value was ₹2.8L short of it (₹25,20,000 − ₹22,40,000).\n- **No change after the date:** on the latest data (through 20 Apr), all of these figures are the same.\n\nThe ₹14.4L of open pipeline is only what was proposed. The data has no deal probabilities, so it can't say how much of that was likely to close.",
+   "lookups": 2,
+   "seconds": 10.3,
+   "grade": "correct",
+   "reason": "The answer states open pipeline ₹14,40,000 across 26 opportunities and confirmed ₹22,40,000 across 24 partnerships, matching all expected key numbers, with extra correct context and no invented data."
+  },
+  {
+   "id": "q17",
+   "category": "population",
+   "question": "How many outreach attempts did we make, how many different brands did they reach, and how many different contacts?",
+   "expected": "370 attempts reached 180 distinct brands through 202 distinct contacts; repeated attempts to the same brand or person are not new brands or contacts.",
+   "answer": "On the latest data, through 20 Apr 2025, we sent **322 outbound outreach attempts**, which reached **141 different brands** and **156 different contacts**.\n\nThe question could also mean every attempt, including inbound ones. Counted that way:\n\n| Attempt type | Attempts | Distinct brands | Distinct contacts |\n|---|---|---|---|\n| Outreach sent (email/LinkedIn) | 322 | 141 | 156 |\n| Introductions received | 30 | 27 | 30 |\n| Web inbound (interest form) | 18 | 17 | 18 |\n| **All attempts** | **370** | **180** | **202** |\n\nThe all-attempts row matches the dashboard's headline numbers: 370 attempts, 180 brands touched and 202 contacts touched.\n\nThese are three different counts, and they don't add up across types. Following up with the same brand counts as a new attempt, so 322 outbound attempts reached only 141 brands, about 2.3 attempts per brand. Also, the brand and contact counts in the type rows can't be summed, because some brands were reached through more than one channel.",
+   "lookups": 1,
+   "seconds": 7.9,
+   "grade": "correct",
+   "reason": "The analyst's headline all-attempts row gives 370 attempts, 180 distinct brands, and 202 distinct contacts, matching the expected answer, and the outbound-only alternative reading (322/141/156) is also correctly reported and clearly labelled."
+  },
+  {
+   "id": "q18",
+   "category": "population",
+   "question": "How many brands have replied to us, and how does that compare with the number of replies?",
+   "expected": "109 brands have replied; they account for 131 replies from 125 contacts, so replies are not the same as responding brands.",
+   "answer": "On the latest data (through 20 Apr 2025), **109 brands have replied, from 131 replies**. Each reply belongs to a separate outreach attempt, so 22 of the replies came from brands that had already replied before.\n\n| Measure | Count | Rate |\n|---|---|---|\n| Brands that replied | 109 | 109 of 180 brands contacted (61%) |\n| Replies (one per outreach attempt) | 131 | 131 of 370 attempts (35%) |\n| Brands with a positive reply | 74 | 74 of 109 brands that replied (68%) |\n| Positive replies | 79 | 79 of 131 replies (60%) |\n\n**Why the counts differ:**\n- 93 brands replied once.\n- 10 brands replied on two separate attempts (20 replies).\n- 6 brands replied on three separate attempts (18 replies).\n\nThat adds up: 93 + 20 + 18 = 131. A second message to the same brand counts as a new attempt, not a new brand. I counted reply events separately and also got 131, so there are no duplicate replies within a single attempt.\n\n**What the 131 replies said:** 79 positive, 44 neutral, 7 not interested, 1 wrong contact.\n\nReplying isn't the same as being qualified. A reply, even a positive one, doesn't mean a brand is qualified or has a deal. Those are tracked in separate records.",
+   "lookups": 2,
+   "seconds": 11.7,
+   "grade": "correct",
+   "reason": "The answer states both key figures, 109 responding brands and 131 replies, and explains why replies exceed brands. It omits the expected answer's '125 contacts' figure, but that is not in the key numbers and the analyst's alternative denominators are internally consistent."
+  },
+  {
+   "id": "q19",
+   "category": "population",
+   "question": "How many brands gave us a positive reply, and how many brands are qualified?",
+   "expected": "74 brands gave at least one positive reply (79 positive replies), but only 60 brands are qualified; 14 brands with a positive reply are not qualified.",
+   "answer": "On the latest data, through 20 Apr 2025, **74 brands gave a positive reply and 60 brands are qualified**.\n\n- **Positive reply (74 brands):** these brands sent at least one reply classed as positive. Some brands replied positively more than once, so the number of positive replies is higher, at 79. 74 of the 109 brands that replied at all were positive (68%), out of 180 brands we contacted.\n- **Qualified (60 brands):** these are brands whose current qualification status is \"qualified\". Another 28 brands are at \"engaged\".\n\nThe two groups overlap but aren't the same thing, because a positive reply doesn't mean a brand is qualified. All 60 qualified brands had replied positively. That leaves 14 brands with a positive reply that aren't qualified yet.",
+   "lookups": 2,
+   "seconds": 8.7,
+   "grade": "correct",
+   "reason": "The answer states 74 brands with a positive reply (79 positive replies), 60 qualified brands, and 14 positive-reply brands not qualified, matching all expected key numbers."
+  },
+  {
+   "id": "q20",
+   "category": "population",
+   "question": "How many brands were touched by more than one sponsor campaign?",
+   "expected": "12 of the 180 brands have interactions from more than one sponsor campaign (each from exactly 2); the other 168 were touched by a single campaign.",
+   "answer": "On the latest data (through 20 Apr 2025), **12 brands** were touched by more than one sponsor campaign. That is 12 of the 180 brands with at least one outreach attempt (7%), and every one of them was touched by exactly two campaigns. No brand was touched by three or more.\n\nBrand Leader LinkedIn (SC03) is one of the two campaigns for all 12:\n\n| Campaign pair | Brands |\n|---|---|\n| SC01 Brand Discovery Email + SC03 Brand Leader LinkedIn | 6 |\n| SC03 + SC04 Partner Interest Form | 2 |\n| SC03 + SC05 Creator Network Referrals | 2 |\n| SC02 Warm Partner Introductions + SC03 | 1 |\n| SC03 + SC06 Past Conversation Revival | 1 |\n\n\"Touched\" here means the brand has at least one attempt tagged to that campaign, whether outreach, introduction or web inbound. The campaign on an attempt only shows it was associated with that touch. It doesn't show which campaign drove any later reply or deal.",
+   "lookups": 2,
+   "seconds": 11.2,
+   "grade": "correct",
+   "reason": "The answer states the expected 12 brands touched by more than one sponsor campaign out of 180, each by exactly two, and the other figures are consistent with the expected answer and no required limitation was specified."
+  },
+  {
+   "id": "q21",
+   "category": "population",
+   "question": "How many opportunities do we have versus how many brands have an opportunity?",
+   "expected": "58 opportunities belong to 57 brands, because Beardo has two separate opportunities.",
+   "answer": "On the latest data, through 20 Apr 2025, there are **58 opportunities across 57 brands**.\n\nThe gap of one is Beardo (A001), the only brand with two opportunities:\n- **O001**: cash, created 3 Mar, ₹2,00,000. Its current stage is partner_confirmed (signed).\n- **O002**: cash, created 24 Mar, proposed at ₹30,000. Its current stage is lost.\n\nEach of the other 56 brands has exactly one opportunity, so for almost every question you can count deals and brands interchangeably. Beardo is the exception: if you count brands, its confirmed deal and its lost deal become one brand.\n\nOpen opportunities (not confirmed, lost or withdrawn) come to **26, across 26 brands**, so the open pipeline has no repeat brands.",
+   "lookups": 2,
+   "seconds": 9.2,
+   "grade": "correct",
+   "reason": "The answer states 58 opportunities across 57 brands, explains the gap via Beardo having two opportunities, matching the expected answer and definition."
+  },
+  {
+   "id": "q22",
+   "category": "population",
+   "question": "How many partnerships were ever confirmed, versus how many are still confirmed now?",
+   "expected": "25 opportunities reached confirmed at some point, but 24 are confirmed now: Cobalt Learning was confirmed on 25 February 2025 (INR 80,000) and then withdrawn on 20 March 2025.",
+   "answer": "On the latest data (through 20 Apr 2025), **25 opportunities were confirmed at some point and 24 are still confirmed now.**\n\n- **Ever confirmed: 25.** These are opportunities that reached partner_confirmed at any point.\n- **Confirmed now: 24.** These are opportunities whose latest stage is partner_confirmed. Their reported value adds up to ₹22.4L (₹22,40,000).\n- **The 1 difference:** O006, Cobalt Learning. It was confirmed on 25 Feb 2025 and withdrawn on 20 Mar 2025. The data doesn't say why.\n\nThese figures count opportunities, not brands. The ₹22.4L is the value reported on the signed deals, not money received. Cash received only shows up in the invoices ledger.",
+   "lookups": 1,
+   "seconds": 6.6,
+   "grade": "correct",
+   "reason": "The answer gives the expected 25 ever-confirmed and 24 currently confirmed, identifies Cobalt Learning (O006) as the one withdrawn with the correct confirmation and withdrawal dates, and matches the definitions used."
+  },
+  {
+   "id": "q23",
+   "category": "calculation",
+   "question": "What is the reply rate for each sponsor campaign? Please show the numerator and denominator.",
+   "expected": "Replied attempts over attempts: Brand Discovery Email 38/224 = 17.0%; Warm Partner Introductions 9/9 = 100.0%; Brand Leader LinkedIn 33/54 = 61.1%; Partner Interest Form 18/18 = 100.0%; Creator Network Referrals 21/21 = 100.0%; Past Conversation Revival 12/44 = 27.3%. Overall 131/370 = 35.4%.",
+   "answer": "On the latest data (through 20 Apr 2025), reply rates run from **17% for Brand Discovery Email to 100% for the three warm and inbound campaigns**. Reply rate here means outreach attempts with a reply (any type) divided by attempts. That is the dashboard's definition, and it counts attempts, not brands.\n\n| Campaign | Channel | Attempts replied / attempts | Reply rate | Brands replied / brands touched | Brand reply rate |\n|---|---|---|---|---|---|\n| SC01 Brand Discovery Email | email | 38 / 224 | 17.0% | 34 / 91 | 37.4% |\n| SC02 Warm Partner Introductions | introduction | 9 / 9 | 100% | 8 / 8 | 100% |\n| SC03 Brand Leader LinkedIn | linkedin | 33 / 54 | 61.1% | 30 / 37 | 81.1% |\n| SC04 Partner Interest Form | web_inbound | 18 / 18 | 100% | 17 / 17 | 100% |\n| SC05 Creator Network Referrals | introduction | 21 / 21 | 100% | 19 / 19 | 100% |\n| SC06 Past Conversation Revival | email | 12 / 44 | 27.3% | 10 / 20 | 50.0% |\n| **All campaigns** | | **131 / 370** | **35.4%** | 109 / 180 | 60.6% |\n\n**Caveats:**\n- **The 100% rates for warm and inbound campaigns don't compare fairly with the cold ones.** Every introduction and inbound form in the data comes with a reply, so these campaigns are almost certain to show 100%. Comparing like with like:\n  - **Cold outreach (email and LinkedIn):** 83 of 322 attempts got a reply (38 + 33 + 12), or 25.8%.\n  - **Within cold outreach:** LinkedIn's reply rate (61.1%) is more than three times Brand Discovery Email's (17.0%).\n- **Brand reply rates are higher because brands often got more than one attempt.** For example, Brand Discovery Email sent 224 attempts to 91 brands.\n- **A reply is any reply**, including \"not interested\" and \"wrong contact.\" Counting only positive replies, Brand Discovery Email had 14 of 224 attempts (6.3%) and LinkedIn had 14 of 54 (25.9%).",
+   "lookups": 2,
+   "seconds": 13.7,
+   "grade": "correct",
+   "reason": "The answer gives every expected per-campaign numerator, denominator, and rate (38/224 = 17.0%, 9/9, 33/54 = 61.1%, 18/18, 21/21, 12/44 = 27.3%) plus the overall 131/370 = 35.4%, and also reports the brand-level alternative reading with matching values, with added caveats that do not contradict the expected figures."
+  },
+  {
+   "id": "q24",
+   "category": "calculation",
+   "question": "What share of our signed sponsorship value is cash versus in-kind?",
+   "expected": "Of INR 2,240,000 signed, INR 2,000,000 (89.3%) is cash across 20 deals and INR 240,000 (10.7%) is in-kind across 4 deals; this is the proposed support type, not evidence of money received.",
+   "answer": "On the latest data (through 20 Apr 2025), **89.3% of signed value is cash and 10.7% is in-kind**. That is ₹20.0L cash and ₹2.4L in-kind, out of ₹22.4L signed in total.\n\n| Support type | Signed partnerships | Signed value | Share of value |\n|---|---|---|---|\n| Cash | 20 | ₹20,00,000 | 89.3% |\n| In-kind | 4 | ₹2,40,000 | 10.7% |\n| **Total** | **24** | **₹22,40,000** | 100% |\n\n- **Count vs value:** by number of deals, cash is 20 of 24 (83%). The in-kind deals are smaller, averaging ₹60,000 each against ₹1,00,000 for cash deals.\n- **What counts as signed:** deals whose latest stage is partner_confirmed. In total 25 deals reached that stage at some point, but one of them later dropped out (it's now lost or withdrawn), so it isn't counted here.\n- **Signed cash isn't collected cash:** the ₹20.0L is the amount reported on the deals. The collections ledger has **no invoices and no receipts recorded**, so none of it shows as money in the bank yet. The in-kind ₹2.4L is the face value of the goods or services, not money.",
+   "lookups": 2,
+   "seconds": 7.9,
+   "grade": "correct",
+   "reason": "The answer gives the expected 89.3% cash (₹20,00,000 across 20 deals) and 10.7% in-kind (₹2,40,000 across 4 deals) out of ₹22.4L signed, and adds the caveat that signed value is not collected cash since no receipts are recorded."
+  },
+  {
+   "id": "q25",
+   "category": "calculation",
+   "question": "What is the average and the median value of a confirmed deal?",
+   "expected": "Across the 24 confirmed deals the average is INR 93,333.33 and the median is INR 92,500.",
+   "answer": "On the latest data (through 20 Apr 2025), a confirmed deal is worth **₹93,333 on average**, and the **median is ₹92,500**. That covers the 24 opportunities whose latest stage is partner_confirmed, which add up to ₹22,40,000.\n\n| Group | Deals | Average | Median |\n|---|---|---|---|\n| All confirmed | 24 | ₹93,333 | ₹92,500 |\n| Cash | 20 | ₹1,00,000 | ₹95,000 |\n| In-kind (face value) | 4 | ₹60,000 | ₹52,500 |\n\n- **Range:** the smallest deal is ₹35,000 and the largest is ₹2,00,000. The average and median are close, so a few big deals aren't pulling the average up.\n- **Not counted:** one more opportunity was confirmed at some point but has since been withdrawn. I left it out because it isn't confirmed now.\n- **Signed value isn't cash received:** these figures are the partnership amounts each deal reports. The in-kind amounts are the stated worth of goods or services, not cash. Any money actually collected would show up only in the invoices ledger.",
+   "lookups": 2,
+   "seconds": 9.5,
+   "grade": "correct",
+   "reason": "The analyst states the expected mean ₹93,333 and median ₹92,500 over the 24 partner_confirmed deals, matching the ground truth, and clearly notes the withdrawn opportunity is excluded (the alternative reading) without making it the headline."
+  },
+  {
+   "id": "q26",
+   "category": "calculation",
+   "question": "What is the median number of days from creating an opportunity to its first confirmation?",
+   "expected": "The median is 10 days across the 24 confirmed deals (range 5 to 13 days).",
+   "answer": "On the latest data (through 20 Apr 2025), the median is **10 calendar days** from an opportunity being created to its first confirmation.\n\n- **Population:** the 25 opportunities that reached partner_confirmed at some point. One of them is no longer confirmed. The median is still 10 days if you count only the 24 deals confirmed now.\n- **Method:** confirmation date minus creation date, counted in calendar days.\n- **Range:** 5 to 13 days, with a mean of 10.0. The spread is narrow, so the median is a good summary.\n\nOpportunities that were never confirmed aren't included. Their waiting time is unknown, so this figure describes how long it took for deals that closed, not how long the average deal takes.",
+   "lookups": 1,
+   "seconds": 6.3,
+   "grade": "correct",
+   "reason": "The analyst states the expected median of 10 days over the 24 currently confirmed deals with the 5–13 day range, and the extra population detail is accurate and clearly labelled."
+  },
+  {
+   "id": "q27",
+   "category": "calculation",
+   "question": "For our confirmed deals, how many days on average pass between a brand's first touch and its first confirmation?",
+   "expected": "On average 15.79 days (379 days over 24 confirmed deals, about 15.8 days), ranging from 5 to 19 days.",
+   "answer": "On the latest data (through 20 Apr 2025), the average is **15.8 calendar days** from a brand's first touch to its first confirmation.\n\n- **Population:** the 24 opportunities whose latest stage is partner_confirmed. Each belongs to a different brand, so the brand average and the deal average are the same.\n- **Spread:** the median is 16 days and the range is 5 to 19 days. The spread is narrow, so the average isn't being pulled by a few outliers.\n- **How it's counted:** the brand's first touch is the earliest outreach, introduction or web inbound across all campaigns. The end point is the first date the deal reached partner_confirmed. Both are counted as calendar days (later date minus earlier date). No brand was confirmed before its first recorded touch.\n- **Excluded:** one other deal was confirmed at some point but isn't confirmed now (it was later withdrawn or lost). It's left out, as the current-set convention requires.\n\nThis measures only elapsed time. It doesn't say which campaign or touch caused the confirmation. I can break it down by first-touch channel or campaign if you want to compare warm and cold routes.",
+   "lookups": 2,
+   "seconds": 11.7,
+   "grade": "correct",
+   "reason": "The analyst's headline of 15.8 calendar days is the expected 15.79 rounded to one decimal, the 5–19 day range matches, and the 24-deal population and exclusion of the withdrawn deal follow the stated definition."
+  },
+  {
+   "id": "q28",
+   "category": "calculation",
+   "question": "How much sponsorship value was signed in the 30 days before the festival started, and what share of all signed value is that?",
+   "expected": "INR 880,000 from 9 deals was confirmed in the 30 days before the festival opened on 12 April 2025 (that is, on or after 13 March 2025), which is 39.3% of the INR 2,240,000 signed.",
+   "answer": "On the latest data (through 20 Apr 2025), **₹8.8L (₹8,80,000) was signed in the 30 days before the festival started. That's 39.3% of all signed value (₹8.8L of ₹22.4L).** It came from 9 of the 24 signed partnerships.\n\n| | Partnerships | Signed value |\n|---|---|---|\n| Signed in the 30 days before the festival | 9 | ₹8,80,000 |\n| All signed | 24 | ₹22,40,000 |\n| Share | 9 of 24 (38%) | 39.3% |\n\nHow I counted it:\n- **What counts as signed:** a deal whose latest stage is partner_confirmed. Each deal is dated by when it was first confirmed.\n- **The 30-day window:** 13 Mar 10:00 IST up to the festival start at 12 Apr 10:00. Counting by calendar days instead (13 Mar to 11 Apr) gives the same 9 deals and ₹8.8L.\n- **Timing:** confirmations run from 12 Feb to 2 Apr. Nothing was signed between 3 Apr and the start of the festival, and nothing was signed after it.\n- **One deal left out:** Cobalt Learning (O006) was confirmed on 25 Feb, outside the window, and withdrawn on 20 Mar. It isn't in either figure.\n\nSigned value is the reported deal amount, including the face value of in-kind support. It is not cash received; that would only show up as a receipt in the invoices ledger.",
+   "lookups": 2,
+   "seconds": 18.3,
+   "grade": "correct",
+   "reason": "The headline figures match the expected answer: ₹8,80,000 (INR 880,000) signed in the 30 days before the festival, which is 39.3% of ₹22,40,000. The extra detail on window boundaries and the excluded Cobalt deal does not contradict this, and no limitation was required."
+  },
+  {
+   "id": "q29",
+   "category": "calculation",
+   "question": "What is the confirmed sponsorship value for each sponsor campaign?",
+   "expected": "Creator Network Referrals INR 785,000 (9 deals); Warm Partner Introductions INR 785,000 (8 deals); Partner Interest Form INR 670,000 (7 deals). Brand Discovery Email, Brand Leader LinkedIn and Past Conversation Revival have no confirmed value. This is association by originating campaign, not proof the campaign caused the deal.",
+   "answer": "On the latest data (through 20 Apr 2025), there are **24 confirmed partnerships worth ₹22.4L (₹22,40,000)**. All of that value comes from three campaigns: the two introduction campaigns and the web form.\n\n| Campaign | Channel | Confirmed deals | Confirmed value | Cash | In-kind |\n|---|---|---|---|---|---|\n| SC02 Warm Partner Introductions | introduction | 8 | ₹7,85,000 | ₹6,40,000 | ₹1,45,000 |\n| SC05 Creator Network Referrals | introduction | 9 | ₹7,85,000 | ₹7,25,000 | ₹60,000 |\n| SC04 Partner Interest Form | web_inbound | 7 | ₹6,70,000 | ₹6,35,000 | ₹35,000 |\n| SC01 Brand Discovery Email | email | 0 | ₹0 | – | – |\n| SC03 Brand Leader LinkedIn | linkedin | 0 | ₹0 | – | – |\n| SC06 Past Conversation Revival | email | 0 | ₹0 | – | – |\n| **Total** | | **24** | **₹22,40,000** | **₹20,00,000** | **₹2,40,000** |\n\n- The three campaign figures add up to the headline total (₹7.85L + ₹7.85L + ₹6.7L = ₹22.4L), so every confirmed deal is tied to a campaign.\n- SC03 did confirm one deal at some point, but it was later withdrawn, so it shows nothing now. \"Confirmed\" here means the deal's latest stage is partner_confirmed.\n- Confirmed value is the partnership amount as reported. For in-kind support that's its face value. **It isn't money collected: the invoices ledger has no invoices and no receipts at all.**\n- The campaign on each deal is the one recorded against it. That's a link in the data, not proof the campaign won the deal.",
+   "lookups": 2,
+   "seconds": 13.3,
+   "grade": "correct",
+   "reason": "The analyst gives the expected per-campaign confirmed values (SC02 ₹7,85,000 with 8 deals, SC05 ₹7,85,000 with 9 deals, SC04 ₹6,70,000 with 7 deals), shows zero for the other three campaigns, and includes the required caveat that campaign attribution is a recorded link, not proof of causation."
+  },
+  {
+   "id": "q30",
+   "category": "calculation",
+   "question": "How does confirmed sponsorship value break down by brand industry?",
+   "expected": "Food and beverage INR 550,000 (6 deals); Mobility INR 490,000 (5 deals); Consumer products INR 450,000 (5 deals); Media INR 285,000 (4 deals); Education INR 265,000 (3 deals); Personal care INR 200,000 (1 deal).",
+   "answer": "On the latest data (through 20 Apr 2025), there are **24 confirmed partnerships worth ₹22.4L** across 6 industries. Food and beverage, Mobility and Consumer products together account for two-thirds of that value: ₹14.9L of ₹22.4L, or 66.6%.\n\n| Industry | Deals (= brands) | Confirmed value | Share | Cash | In-kind | Avg deal |\n|---|---|---|---|---|---|---|\n| Food and beverage | 6 | ₹5.50L | 24.6% | ₹3.90L | ₹1.60L | ₹91,667 |\n| Mobility | 5 | ₹4.90L | 21.9% | ₹4.45L | ₹0.45L | ₹98,000 |\n| Consumer products | 5 | ₹4.50L | 20.1% | ₹4.50L | – | ₹90,000 |\n| Media | 4 | ₹2.85L | 12.7% | ₹2.50L | ₹0.35L | ₹71,250 |\n| Education | 3 | ₹2.65L | 11.8% | ₹2.65L | – | ₹88,333 |\n| Personal care | 1 | ₹2.00L | 8.9% | ₹2.00L | – | ₹2,00,000 |\n| **Total** | **24** | **₹22.40L** | 100% | **₹20.00L** | **₹2.40L** | ₹93,333 |\n\nWhat stands out:\n- **The spread is fairly even.** No industry has more than a quarter of the value, and the average deal is between ₹71k and ₹98k in every industry except Personal care.\n- **Personal care is one deal.** Its ₹2.0L is a single brand, so its high average says nothing about the industry.\n- **In-kind support is mostly food and beverage.** It accounts for ₹1.6L of the ₹2.4L in-kind total (67%). If you only count cash value, Consumer products (₹4.5L) and Mobility (₹4.45L) both rank above Food and beverage (₹3.9L).\n- **Media has the smallest average deal** (₹71k across 4 deals).\n\nSome caveats on these numbers:\n- **\"Confirmed\" means the deal's latest stage is partner_confirmed.** One other deal was confirmed at some point but has since moved to lost or withdrawn, and it is not counted here.\n- **This is reported deal value, not money in the bank.** The invoices ledger has no cash receipt recorded for any of these deals, so ₹0 has been collected against the ₹22.4L. In-kind amounts are the face value of the goods or services.\n- **The counts are small** (1 to 6 deals per industry), so differences between industries are suggestive, not conclusive. The data also doesn't record why one industry converted better than another.",
+   "lookups": 2,
+   "seconds": 16.6,
+   "grade": "correct",
+   "reason": "The analyst reports every expected industry value (F&B ₹5.50L/6 deals, Mobility ₹4.90L/5, Consumer products ₹4.50L/5, Media ₹2.85L/4, Education ₹2.65L/3, Personal care ₹2.00L/1) with matching deal counts, and the extra cash/in-kind breakdown and caveats do not contradict them."
+  },
+  {
+   "id": "q31",
+   "category": "comparison",
+   "question": "Which sponsor campaign has brought in the most confirmed value?",
+   "expected": "It is a tie: Creator Network Referrals and Warm Partner Introductions each have INR 785,000 of confirmed value (9 and 8 deals respectively), so neither is ahead on value; the link to the campaign is observational.",
+   "answer": "On the latest data (through 20 Apr 2025), **two campaigns are tied at ₹7.85L each**: Warm Partner Introductions (SC02) and Creator Network Referrals (SC05). Partner Interest Form (SC04) is third with ₹6.70L. The other three campaigns have no confirmed value.\n\n| Campaign | Channel | Confirmed deals | Confirmed value | of which cash | of which in-kind |\n|---|---|---|---|---|---|\n| SC02 Warm Partner Introductions (Riya) | introduction | 8 | ₹7,85,000 | ₹6,40,000 | ₹1,45,000 |\n| SC05 Creator Network Referrals (Nisha) | introduction | 9 | ₹7,85,000 | ₹7,25,000 | ₹60,000 |\n| SC04 Partner Interest Form (Kabir) | web_inbound | 7 | ₹6,70,000 | ₹6,35,000 | ₹35,000 |\n| SC01, SC03, SC06 | email / LinkedIn | 0 | ₹0 | – | – |\n\n**How to break the tie:**\n- **More cash:** SC05. Its ₹7.25L in cash is ₹85,000 more than SC02's ₹6.40L.\n- **Better conversion:** SC02. It confirmed 8 of the 8 brands it touched. SC05 confirmed 9 deals from 19 brands touched.\n\n**What these figures don't show:**\n- **No cash has come in.** Confirmed value is the amount each partner agreed to, not money received. The collections ledger records ₹0 received against every campaign.\n- **No proof of cause.** Each deal is counted under the campaign recorded on it, which doesn't prove that campaign won the deal.\n- **One deal dropped out.** Brand Leader LinkedIn (SC03) confirmed one deal that is no longer confirmed, so it doesn't count here.",
+   "lookups": 2,
+   "seconds": 9.9,
+   "grade": "correct",
+   "reason": "The answer reports the expected tie at ₹7.85L (INR 785,000) for SC02 and SC05 with deal counts 8 and 9, and states that the link to campaign is observational ('doesn't prove that campaign won the deal'), satisfying the caveat."
+  },
+  {
+   "id": "q32",
+   "category": "comparison",
+   "question": "Which sponsor campaigns have no confirmed partnerships, and how many outreach attempts did they make?",
+   "expected": "Brand Discovery Email (224 attempts), Brand Leader LinkedIn (54 attempts) and Past Conversation Revival (44 attempts) have no confirmed partnerships today; together they made 322 of the 370 attempts (87.0%).",
+   "answer": "On the latest data (through 20 Apr 2025), **three of the six campaigns have no confirmed partnerships**. Together they made **322 outreach attempts**.\n\n| Campaign | Channel | Attempts | Brands touched | Opportunities | Reached proposal | Confirmed |\n|---|---|---|---|---|---|---|\n| SC01 Brand Discovery Email | email | 224 | 91 | 11 | 7 | 0 |\n| SC03 Brand Leader LinkedIn | linkedin | 54 | 37 | 12 | 8 | 0* |\n| SC06 Past Conversation Revival | email | 44 | 20 | 10 | 6 | 0 |\n| **Total** | | **322** | | 33 | 21 | 0 |\n\n\\*SC03 did confirm one deal, but it was later withdrawn, so its current count is zero.\n\n- **Attempts and brands are different counts.** Each attempt is one outreach to a contact. Following up with the same brand counts as a new attempt, which is why SC01's 224 attempts reached only 91 brands.\n- **These three are the only outbound campaigns.** All 322 of their attempts are sends they started. The three campaigns that did confirm partnerships are the warm and inbound ones: SC02 Warm Partner Introductions (8 confirmed from 9 attempts), SC04 Partner Interest Form (7 from 18) and SC05 Creator Network Referrals (9 from 21). Those 48 attempts are introductions or form submissions, not sends by the team.\n- **The three outbound campaigns did create pipeline.** They produced 33 opportunities, and 21 reached proposal. Six were lost, one was withdrawn and none are confirmed.\n\nA deal is credited to the campaign recorded on it, which shows an association, not that the campaign caused the deal.",
+   "lookups": 1,
+   "seconds": 8.4,
+   "grade": "correct",
+   "reason": "The answer names Brand Discovery Email (224), Brand Leader LinkedIn (54), and Past Conversation Revival (44) as the campaigns with no confirmed partnerships and gives the 322 total attempts, matching the expected figures; the SC03 withdrawn-deal nuance is also correctly flagged, and the caveat about association vs causation is included."
+  },
+  {
+   "id": "q33",
+   "category": "comparison",
+   "question": "Which team member owns the most sponsor brands, and what share of all brands is that?",
+   "expected": "Kabir Shah owns 126 of the 180 brands, which is 70.0% (Riya Kapoor 35; Nisha Rao 19).",
+   "answer": "On the latest data (through 20 Apr 2025), **Kabir Shah owns the most brands: 126 of 180, or 70%.**\n\n| Owner | Brands | Share |\n|---|---|---|\n| Kabir Shah (T02) | 126 | 70.0% |\n| Riya Kapoor (T01) | 35 | 19.4% |\n| Nisha Rao (T05) | 19 | 10.6% |\n\nMeera Iyer (T03) doesn't own any brands. These figures come from the owner field on each brand record, so they count brands, not contacts, outreach attempts or deals.",
+   "lookups": 1,
+   "seconds": 6.1,
+   "grade": "correct",
+   "reason": "The answer states Kabir Shah owns 126 of 180 brands (70%), matching the expected 126 and 70.0%, with consistent supporting breakdown for Riya Kapoor (35) and Nisha Rao (19)."
+  },
+  {
+   "id": "q34",
+   "category": "comparison",
+   "question": "How do signed deals that originated from introductions and the inbound web form compare with those from email and LinkedIn?",
+   "expected": "All 24 signed deals, worth INR 2,240,000, originated from introductions (17 deals, INR 1,570,000) and the inbound web form (7 deals, INR 670,000); email and LinkedIn campaigns have no signed deals and INR 0, despite making 322 of the 370 attempts.",
+   "answer": "On the latest data (through 20 Apr 2025), all 24 signed deals came from introductions and the web form. Email and LinkedIn produced none. I've grouped each deal by the campaign recorded on it as its source.\n\n| Originating channel | Opportunities | Signed (latest stage = partner_confirmed) | Signed ÷ opps | Signed value | Avg signed deal | Median days, opp created → signed |\n|---|---|---|---|---|---|---|\n| Introduction (SC02, SC05) | 18 | 17 | 94% | ₹15.7L | ₹92k | 10 |\n| Web form (SC04) | 7 | 7 | 100% | ₹6.7L | ₹96k | 10 |\n| **Warm + inbound total** | **25** | **24** | **96%** | **₹22.4L** | **₹93k** | **10** |\n| Email (SC01, SC06) | 21 | 0 | 0% | — | — | — |\n| LinkedIn (SC03) | 12 | 0 | 0% | — | — | — |\n| **Cold total** | **33** | **0** | **0%** | **₹0** | — | — |\n\n**Warm and inbound deals:**\n- Of the ₹22.4L signed, ₹20.0L is cash (20 deals) and ₹2.4L is the face value of in-kind support (4 deals).\n- Only 1 of these 25 opportunities was lost, a Warm Partner Introductions deal.\n- The ₹22.4L is the reported deal value, not money in the bank. The collections ledger has no invoices and no receipts, so no cash is recorded as collected.\n\n**Email and LinkedIn deals:**\n- 7 of the 33 opportunities ended lost or withdrawn. That includes the one cold deal that was ever confirmed: a LinkedIn deal that was later withdrawn.\n- The other 26 are still open, worth ₹14.4L. All of them have sat in the same stage for more than 14 days, against the roughly 10 days the signed deals took. Treat that ₹14.4L as stuck rather than as a forecast.\n\n**Effort behind each group:**\n- Email and LinkedIn used 322 of 370 attempts (87%) and got 24 brands to a meeting.\n- Introductions and the web form used 48 attempts and got 36 brands to a meeting.\n- The cold opportunities don't fail at first contact. 21 of the 33 reached a proposal, and the dashboard flags proposal → signed as the step where cold deals break down.\n\n**What this doesn't tell you:**\n- The channel on a deal is the recorded source, not proof that the channel caused the win. Brands that arrive through an introduction or fill in the form were probably keener to begin with.\n- The workbook records no reasons for losses or stalls, so it can't say why cold proposals didn't close.\n- The groups are small (25 vs 33 opportunities). Still, a 24-to-0 split is too large to be noise.",
+   "lookups": 2,
+   "seconds": 20.6,
+   "grade": "correct",
+   "reason": "The answer gives the expected 24 signed deals worth ₹22.4L (2,240,000), the split of 17 introduction deals (₹15.7L) and 7 web-form deals (₹6.7L), zero signed for email and LinkedIn despite 322 of 370 attempts, and the observational-not-causal caveat."
+  },
+  {
+   "id": "q35",
+   "category": "comparison",
+   "question": "Which team member owns the confirmed partnerships worth the most, and how does that compare with the others?",
+   "expected": "Riya Kapoor owns 10 confirmed partnerships worth INR 1,075,000 (48.0% of the total), ahead of Nisha Rao with INR 725,000 (9 deals) and Meera Iyer with INR 440,000 (5 deals).",
+   "answer": "On the latest data (through 20 Apr 2025), **Riya Kapoor** owns the most confirmed partnership value: **₹10.75L across 10 deals, 48% of the ₹22.4L total**.\n\n| Deal owner | Confirmed deals | Confirmed value | Share | Avg deal | Largest | Cash / in-kind |\n|---|---|---|---|---|---|---|\n| Riya Kapoor (T01) | 10 | ₹10,75,000 | 48.0% | ₹1,07,500 | ₹2,00,000 | all cash |\n| Nisha Rao (T05) | 9 | ₹7,25,000 | 32.4% | ₹80,556 | ₹1,25,000 | ₹4.85L cash + ₹2.40L in-kind |\n| Meera Iyer (T03) | 5 | ₹4,40,000 | 19.6% | ₹88,000 | ₹1,25,000 | all cash |\n| Kabir Shah (T02) | 0 | — | — | — | — | — |\n\n- **Riya leads on both deal count and deal size.** Her average deal is about ₹27k bigger than Nisha's (₹1,07,500 vs ₹80,556), and she has the single largest deal (₹2L).\n- **Nisha is close on deal count (9 vs 10)**, but a third of her value (₹2.40L of ₹7.25L) is the face value of in-kind support, not cash. She is the only owner with any in-kind deals.\n- **Meera** has fewer deals, but her average (₹88k) is higher than Nisha's.\n- **Kabir Shah owns no opportunities at all**, even though he runs three campaigns (SC01, SC04, SC06). Deal ownership and campaign ownership are tracked separately.\n\n\"Confirmed\" here means deals whose latest stage is partner_confirmed, and \"owner\" is the owner on the deal's latest record. One of Riya's deals was confirmed at one point but is no longer confirmed, so it isn't counted.\n\nAll of these figures are reported deal amounts, not money in the bank. The invoices ledger has no invoices and no receipts for any owner, so no cash has been recorded as collected yet.",
+   "lookups": 2,
+   "seconds": 14.7,
+   "grade": "correct",
+   "reason": "The answer states Riya Kapoor's 10 confirmed deals worth ₹10,75,000 (48.0%), ahead of Nisha Rao (₹7,25,000, 9 deals) and Meera Iyer (₹4,40,000, 5 deals), matching the expected answer and key numbers, with appropriate caveats about reported amounts versus collected cash."
+  },
+  {
+   "id": "q36",
+   "category": "target",
+   "question": "Did we hit the qualified-brands goal by the end of the period?",
+   "expected": "Yes. 60 brands were qualified at the end of the data (20 April 2025) against the Sponsor revised plan goal of 55, so the goal was beaten by 5.",
+   "answer": "Yes. On the latest data, through 20 Apr 2025, **60 brands are qualified against a goal of 55**. That beats the goal by 5 brands and reaches 109% of it (60 ÷ 55).\n\n- **The goal in force:** 55 qualified brands, from the workbook's \"Sponsor revised plan\" dated 15 Mar 2025. It replaced the launch plan's goal of 40.\n- **When we got there:** we first reached 55 qualified brands on 15 Mar 2025, the same day the goal was raised. The count was already 60 by the day before the festival (11 Apr) and stayed there through the event and the end of the data. So the result was the same at the event and at the end of the period.\n- **How it's counted:** these are brands whose latest qualification status on the date is \"qualified\". It's a different number from brands that replied or brands that signed.\n\nThe other 120 brands, as of 20 Apr:\n\n| Status | Brands |\n|---|---|\n| Engaged | 28 |\n| Dormant | 63 |\n| Unqualified | 21 |\n| Unreviewed | 8 |\n\nDormant grew from 53 to 63 between 11 and 20 Apr, while the qualified count didn't change.",
+   "lookups": 3,
+   "seconds": 12.3,
+   "grade": "correct",
+   "reason": "The answer states the expected 60 qualified brands against the goal of 55 from the Sponsor revised plan, and that the goal was beaten by 5, matching the expected answer's key numbers with no required caveat missing."
+  },
+  {
+   "id": "q37",
+   "category": "target",
+   "question": "Did we hit the confirmed-partnerships goal by the end?",
+   "expected": "No. 24 partnerships were confirmed at the end of the data (20 April 2025) against the Sponsor revised plan goal of 28, a shortfall of 4 (85.7% of goal).",
+   "answer": "No, we fell 4 short. On the latest data (through 20 Apr 2025) there are **24 confirmed partnerships against a goal of 28**, or 86% of the goal. The count was also 24 at the end of festival day (13 Apr), so nothing was signed after the festival.\n\n- **Which goal:** 28 comes from the \"Sponsor revised plan\", which took effect on 15 Mar 2025. It replaced the launch plan's goal of 20. We passed the original 20 but not the revised 28.\n- **How it's counted:** opportunities whose latest stage is partner_confirmed. That gives 24 deals at 24 different brands. 25 deals were confirmed at some point. Cobalt Learning (O006, from Brand Leader LinkedIn) was confirmed on 25 Feb and withdrawn on 20 Mar, so it isn't in the 24.\n- **Where the 24 came from:** all of them started as introductions or inbound requests: Creator Network Referrals 9, Warm Partner Introductions 8, Partner Interest Form 7. Cold email and LinkedIn produced none. This is the campaign recorded on each deal, which shows a link, not that the campaign caused the win.\n- **The other goal:** qualified brands finished at 60 against a goal of 55, so we beat that one.\n\nThe 24 signed deals add up to ₹22.4L in reported value (₹20.0L cash, ₹2.4L in-kind). That's what was agreed, not money received: the collections ledger has no invoices or receipts at all.",
+   "lookups": 5,
+   "seconds": 14.4,
+   "grade": "correct",
+   "reason": "The answer states the expected 24 confirmed partnerships against the revised goal of 28, a shortfall of 4 (86% ≈ 85.7%), and also addresses the alternative original-goal reading (20, met) with clear labelling of which goal applies."
+  },
+  {
+   "id": "q38",
+   "category": "target",
+   "question": "When did the sponsor goals change, and what did they change to?",
+   "expected": "The goals changed once, on 15 March 2025 at 09:00 IST: the Sponsor launch plan (40 qualified brands, 20 confirmed partnerships) was replaced by the Sponsor revised plan (55 qualified brands, 28 confirmed partnerships).",
+   "answer": "The sponsor goals changed once, at **09:00 on 15 Mar 2025**. That's when the workbook's \"Sponsor launch plan\" was replaced by the \"Sponsor revised plan\".\n\n| Goal | Launch plan (from 15 Jan 2025) | Revised plan (from 15 Mar 2025) | Change |\n|---|---|---|---|\n| Qualified brands | 40 | 55 | +15 (+37.5%) |\n| Confirmed partnerships | 20 | 28 | +8 (+40%) |\n\nBoth versions come from the workbook, and no version has been added in the app since. The revised plan applies to any date from 15 Mar onward, including the latest data through 20 Apr 2025.\n\nThe value and cash goals moved on the same date, but they are planning figures calculated in the app, not targets from the workbook. Each one is the partnerships goal × an assumed average deal of ₹90,000, with the cash goal set at 80% of that:\n- **Signed-value goal:** ₹18,00,000 → ₹25,20,000 (20 × ₹90k → 28 × ₹90k)\n- **Cash-collected goal:** ₹14,40,000 → ₹20,16,000\n\nThe workbook only records the new numbers, not why the goals were raised.",
+   "lookups": 2,
+   "seconds": 7.3,
+   "grade": "correct",
+   "reason": "The answer gives the change date (15 March 2025, 09:00), the replaced and replacement plan names, and the exact figures 40→55 qualified brands and 20→28 confirmed partnerships, matching the expected answer; the extra derived value/cash goals are clearly labelled as app-calculated planning figures and do not contradict the expected answer."
+  },
+  {
+   "id": "q39",
+   "category": "data_quality",
+   "question": "Which sheets contain duplicate rows from import retries, and how many in each?",
+   "expected": "Three sheets have exact repeats of the same ID: Sponsor interactions 3 (953 rows, 950 unique); Brand qualification 1 (434 rows, 433 unique); Opportunity history 2 (230 rows, 228 unique). No other sheet has duplicates.",
+   "answer": "Three sheets have import-retry duplicates, with 6 extra rows in total. Each repeated stable ID shows up exactly twice.\n\n| Sheet | Rows as supplied | Distinct IDs | Extra (duplicate) rows | Repeated IDs |\n|---|---|---|---|---|\n| sponsor_interactions | 953 | 950 | 3 | SI00001, SI00019, SI00110 |\n| opportunity_history | 230 | 228 | 2 | OH00001, OH00015 |\n| brand_qualification_history | 434 | 433 | 1 | BQ0003 |\n\n- **The copies match exactly.** For every repeated ID, both copies have the same event, outcome, timestamp, brand, contact and campaign (or the same stage, values and effective date for the history tables). They're retry duplicates, not conflicting versions.\n- **No headline numbers change.** The views and `*_asof` functions count each stable ID once, so every count on the dashboard uses the deduplicated 950 / 228 / 433 rows.\n- **Other sheets weren't checked.** Raw copies were kept only for these three sheets. The brands, contacts, campaigns and opportunities tables are loaded by their unique IDs, so I can't see from here whether any rows were dropped from them when they were loaded.",
+   "lookups": 2,
+   "seconds": 15.2,
+   "grade": "correct",
+   "reason": "The analyst gives the expected per-sheet figures (sponsor_interactions 953 rows/950 unique, brand_qualification 434/433, opportunity_history 230/228) with 3, 1, and 2 extra copies respectively, matching the expected answer, and adds a reasonable caveat that other sheets weren't checked."
+  },
+  {
+   "id": "q40",
+   "category": "data_quality",
+   "question": "How many rows in total would be double-counted if we did not deduplicate the data?",
+   "expected": "6 rows across the workbook are exact import-retry copies and would be double-counted; all are identical to the original row, so none conflict.",
+   "answer": "**6 rows** in total would be counted twice without deduplication. These are import-retry duplicates in the workbook as supplied, and each one is an exact repeat of a stable ID that appears exactly twice.\n\n| Table (raw, as supplied) | Raw rows | Distinct IDs | Extra rows | Repeated IDs |\n|---|---|---|---|---|\n| sponsor_interactions | 953 | 950 | 3 | SI00001, SI00019, SI00110 |\n| brand_qualification_history | 434 | 433 | 1 | BQ0003 |\n| opportunity_history | 230 | 228 | 2 | OH00001, OH00015 |\n| **Total** | **1,617** | **1,611** | **6** | |\n\nThe effect on the numbers is small. Without deduplication, 3 interaction events would count twice, which could slightly inflate attempts, replies or meetings, depending on which events the duplicates are. The other 3 duplicates are history versions. They wouldn't change the \"latest state on a date\" reading, but they would distort any figure that counts history rows. Every dashboard view and as-of function already counts each stable ID once, so none of the reported figures include these 6 rows.",
+   "lookups": 2,
+   "seconds": 11.4,
+   "grade": "correct",
+   "reason": "The analyst's headline figure of 6 extra duplicate rows matches the expected answer, and it correctly notes these are exact import-retry copies of stable IDs, consistent with the expected 'none conflict' point (though it doesn't explicitly say none conflict, it describes each as an exact repeat)."
+  },
+  {
+   "id": "q41",
+   "category": "data_quality",
+   "question": "Which brands are affected by the duplicated import rows, and how many extra rows does each have?",
+   "expected": "3 brands are affected: Beardo (3), Mosaic Mobility (2), Bramble Living (1); counting these rows twice would inflate those brands' touches and history.",
+   "answer": "Three brands are affected, with **6 extra rows in total**. Each duplicated stable ID shows up exactly twice in the raw import tables, so each one adds one extra row.\n\n| Brand | Table | Duplicated ID | Extra rows |\n|---|---|---|---|\n| A001 Beardo | sponsor_interactions | SI00001 | 1 |\n| A001 Beardo | brand_qualification_history | BQ0003 | 1 |\n| A001 Beardo | opportunity_history | OH00001 | 1 |\n| A003 Mosaic Mobility | sponsor_interactions | SI00019 | 1 |\n| A003 Mosaic Mobility | opportunity_history | OH00015 | 1 |\n| A022 Bramble Living | sponsor_interactions | SI00110 | 1 |\n\n**By brand:**\n- **Beardo:** 3 extra rows, one in each of the three tables.\n- **Mosaic Mobility:** 2 extra rows.\n- **Bramble Living:** 1 extra row.\n\n**By table:**\n- **sponsor_interactions_raw:** 3 extra rows.\n- **opportunity_history_raw:** 2 extra rows.\n- **brand_qualification_history_raw:** 1 extra row.\n\nThe duplicates don't change any dashboard figures. The clean tables and the as-of views count each stable ID once, so they only exist in the `*_raw` tables. I didn't check whether each pair is an exact copy or has fields that differ. I can run that check if you need it.",
+   "lookups": 1,
+   "seconds": 10.2,
+   "grade": "correct",
+   "reason": "The answer gives the expected per-brand counts (Beardo 3, Mosaic Mobility 2, Bramble Living 1) with a clear breakdown, and its extra claims about the clean tables and the unchecked exact-copy question don't contradict the expected answer."
+  },
+  {
+   "id": "q42",
+   "category": "cannot_answer",
+   "question": "How much sponsorship cash has actually landed in our bank account so far?",
+   "expected": "This cannot be answered from the data: there are no payment or bank-receipt records. The only figure is the reported confirmed partnership value (INR 2,240,000), which is not proof of money received.",
+   "answer": "As of the latest data (through 20 Apr 2025), **no cash receipt is recorded: ₹0**. The collections ledger, which is the only place a receipt can be recorded, is completely empty. It has no invoices issued and no payments received.\n\nWhat the data does show:\n\n| | Value |\n|---|---|\n| Confirmed partnerships (latest stage = partner_confirmed) | 24 |\n| Confirmed (signed) value | ₹22.4L (₹22,40,000) |\n| of which cash deals | ₹20.0L |\n| of which in-kind (face value) | ₹2.4L |\n| Invoiced | ₹0 (0 invoices) |\n| Cash received | ₹0 (0 brands paid) |\n\nThe ₹22.4L is the partnership value the workbook reports. It isn't money in the bank. The ₹2.4L in-kind portion will never arrive as cash. That leaves ₹20.0L of confirmed cash deals that are expected but not yet invoiced or received.\n\nThe workbook doesn't say whether sponsors have paid outside this product. A ₹0 balance could mean nobody has paid yet. It could also mean payments came in but nobody entered them in the ledger. If the finance team has bank records, putting invoices and receipts into the ledger would answer this.",
+   "lookups": 1,
+   "seconds": 8.4,
+   "grade": "correct",
+   "reason": "The answer correctly states the data cannot confirm bank receipts, reports the ₹22.4L confirmed value only as a reported partnership figure rather than cash received, and explicitly notes the ledger has no payment records and that a ₹0 balance may not reflect actual bank receipts."
+  },
+  {
+   "id": "q43",
+   "category": "cannot_answer",
+   "question": "How many extra attendees did the Beardo activation bring to the festival?",
+   "expected": "This cannot be answered: the workbook has no attendee numbers at all. The 3 activation records (Beardo, Maple Devices, Mosaic Mobility) only link a sponsor to an attendee campaign and do not establish any incremental attendance.",
+   "answer": "There's no way to tell from this data how many extra attendees Beardo brought. Soundcheck doesn't include the attendee data: no registrations, footfall or results for attendee campaigns. The activation record also only notes a link between Beardo and a campaign. It doesn't measure any change in attendance.\n\nHere's what the data does show, on the latest data through 20 Apr 2025:\n\n- **Activation L001** links Beardo (A001) to the attendee campaign **C03 \"Creator Partners\"**. The link was made on 10 Mar 2025.\n- **The deal it's attached to** is O001, \"Beardo festival partnership\". It's confirmed (partner_confirmed) as a **₹2,00,000 cash** deal. That's the agreed deal amount, not money received.\n- **The record's own note** says: *\"This link records an association; it does not establish incremental visitor impact.\"*\n\nTo measure extra attendees, you'd need data from outside this product: registrations or ticket sales tagged to the Creator Partners campaign (for example, a promo code or referral link). You'd also need a baseline to compare against, such as similar periods or channels without the sponsor. If the team has that attendee data, it would have to be loaded before the question can be answered.",
+   "lookups": 1,
+   "seconds": 11.4,
+   "grade": "correct",
+   "reason": "The answer clearly states the workbook cannot answer how many extra attendees Beardo brought, notes there is no attendee data, and explicitly acknowledges the activation link is an association that does not establish incremental impact, with only clearly-labelled context figures offered."
+  },
+  {
+   "id": "q44",
+   "category": "cannot_answer",
+   "question": "Why did we lose the deals that are marked as lost?",
+   "expected": "The data cannot say why: 7 opportunities are marked lost, but the opportunity history records only the stage, values, owner and date, with no loss reason. Brand qualification reasons are a separate record and do not explain a lost deal.",
+   "answer": "The data can't answer why. The workbook doesn't record a reason for any lost deal: there's no loss-reason field, no contract terms and no deal notes. What it does show is which deals were lost and how they got there, on the latest data through 20 Apr 2025.\n\n**7 opportunities are currently lost, ₹8.05L proposed in total:**\n\n| Deal | Brand | Originating campaign | Owner | Proposed | Path | Created → lost |\n|---|---|---|---|---|---|---|\n| O044 | Daybreak Collective | Past Conversation Revival | Nisha Rao | ₹1.25L cash | proposal → negotiating → lost | 23 Jan → 10 Feb (18 d) |\n| O054 | Evergreen Collective | Brand Discovery Email | Riya Kapoor | ₹1.25L cash | proposal → negotiating → lost | 1 Feb → 19 Feb (18 d) |\n| O029 | Cedar Studio | Past Conversation Revival | Nisha Rao | ₹1.25L cash | proposal → negotiating → lost | 9 Feb → 27 Feb (18 d) |\n| O039 | Daybreak Studio | Brand Discovery Email | Riya Kapoor | ₹1.25L cash | proposal → negotiating → lost | 18 Feb → 8 Mar (18 d) |\n| O049 | Evergreen Studio | Brand Leader LinkedIn | Meera Iyer | ₹1.25L cash | proposal → negotiating → lost | 27 Feb → 17 Mar (18 d) |\n| O034 | Cedar Collective | Brand Leader LinkedIn | Meera Iyer | ₹1.25L cash | proposal → negotiating → lost | 16 Mar → 3 Apr (18 d) |\n| O002 | Beardo | Warm Partner Introductions | Nisha Rao | ₹30K cash | proposal → lost (no negotiation) | 24 Mar → 3 Apr (10 d) |\n\n**What the records do show (patterns, not causes):**\n- **All 7 got a proposal and all 7 were cash.** Six of them died in negotiation, not before it.\n- **Six look like copies of each other.** Each was proposed at exactly ₹1,25,000 and took exactly 18 days from creation to lost, with identical gaps between stages. The brand names also repeat (\"Daybreak\", \"Evergreen\", \"Cedar\" × \"Collective\"/\"Studio\"). That looks like synthetic or templated rows in the workbook, not six separate stories, so be careful drawing conclusions from them.\n- **They're slightly bigger than the wins.** The 7 lost deals averaged ₹1.11L proposed; the 24 confirmed deals averaged ₹93K and include in-kind deals. With 7 losses, that gap is too small to read as \"we priced too high\".\n- **Interest was there.** Every lost brand had sent a positive reply, and 4 of 7 had held a meeting. So the leads weren't cold; these deals fell apart late.\n- **Beardo isn't actually a lost brand.** Its ₹30K deal (O002) was lost, but Beardo has another opportunity that is now confirmed.\n\n**To get the actual reasons**, ask the owners: Nisha Rao (3 deals), Riya Kapoor (2) and Meera Iyer (2). If the team wants this answerable next time, a \"loss reason\" field filled in when a deal is marked lost would capture it.",
+   "lookups": 2,
+   "seconds": 19.5,
+   "grade": "correct",
+   "reason": "The answer clearly states that the data cannot say why deals were lost, reports the 7 lost opportunities, and acknowledges that no loss-reason field exists and the stage history shows only how and when. It does not mention that qualification reasons are a separate record, but the core limitation is conveyed and the patterns are explicitly labelled as not causes."
+  },
+  {
+   "id": "q45",
+   "category": "cannot_answer",
+   "question": "What did the sponsor campaigns cost, and what is the ROI of each one?",
+   "expected": "This cannot be answered: the workbook has no cost or spend figures for the sponsor campaigns, so neither cost nor ROI can be computed. Only attempts, replies and reported confirmed value by originating campaign are available.",
+   "answer": "The data can't tell you what the campaigns cost or what their ROI was. The workbook has no cost or effort data for sponsor campaigns, and no cash has been received yet.\n\n- **Cost:** All the spend in the product is seeded demo data. There are 12 expense rows totalling ₹49,200, and every one has origin = 'demo'. No team member has entered a real expense. Budgets and weekly hours are also entries made in the app, not sourced figures.\n- **Return:** The invoices ledger has 0 invoices and 0 receipts, so no cash receipt is recorded for any campaign. The only \"return\" in the data is the value of confirmed partnerships. That is a reported amount (cash plus the face value of in-kind support), not money collected.\n\nHere's what exists on the latest data (through 20 Apr 2025):\n\n| Campaign | Spend (demo, not real) | Confirmed deals | Confirmed value | Of which cash terms | Cash received | Open pipeline |\n|---|---|---|---|---|---|---|\n| SC01 Brand Discovery Email | ₹12,000 | 0 | ₹0 | ₹0 | ₹0 | ₹4.9L |\n| SC02 Warm Partner Introductions | ₹4,500 | 8 | ₹7.85L | ₹6.4L | ₹0 | ₹0 |\n| SC03 Brand Leader LinkedIn | ₹15,000 | 0 | ₹0 | ₹0 | ₹0 | ₹5.3L |\n| SC04 Partner Interest Form | ₹3,200 | 7 | ₹6.7L | ₹6.35L | ₹0 | ₹0 |\n| SC05 Creator Network Referrals | ₹13,500 | 9 | ₹7.85L | ₹7.25L | ₹0 | ₹0 |\n| SC06 Past Conversation Revival | ₹1,000 | 0 | ₹0 | ₹0 | ₹0 | ₹4.2L |\n\nWhat the data does support:\n- All 24 confirmed partnerships (₹22.4L) come from the intro and inbound campaigns: SC02, SC04 and SC05.\n- The three outbound and revival campaigns (SC01, SC03, SC06) have no confirmed deals. They have ₹14.4L still open, but the festival ended on 13 Apr.\n- A campaign on a deal record is an association. It doesn't prove that campaign caused the deal.\n\nIf you divided signed value by demo spend you'd get ratios like 58× to 209×. That number would be meaningless, so I haven't reported it as ROI.\n\nTo get a real ROI you would need:\n1. Actual spend and hours entered per campaign, replacing the demo rows.\n2. Invoices with received dates and amounts in the collections ledger.\n\nWith both in place, cash received ÷ real spend per campaign can be calculated directly. I can draft tasks for the owners to enter both if that's useful.",
+   "lookups": 2,
+   "seconds": 17.9,
+   "grade": "correct",
+   "reason": "The answer clearly states that the workbook cannot support campaign cost or ROI, declines to compute a ROI, and labels the per-campaign spend figures as demo data that is not real, so the limitation is conveyed despite the extra figures."
+  },
+  {
+   "id": "q46",
+   "category": "cannot_answer",
+   "question": "What is the email address for Aanya Bhat at Beardo?",
+   "expected": "The data does not contain it: contact records hold only a name, job title and brand (Aanya Bhat is Partnerships Manager at Beardo), with no email address or phone number.",
+   "answer": "I can't give you that email address because the workbook has no contact details for anyone: no emails, phone numbers or LinkedIn URLs.\n\nHere's what the data does have on her:\n\n- **Aanya Bhat** (contact ID SCON001) is the Partnerships Manager at Beardo (brand A001). She was added on 3 Mar 2025.\n- Beardo has one other contact on file: **Aarav Bhat** (SCON002), Brand Marketing Lead. The names are similar, so make sure you have the right person.\n\nTo get her email, ask Beardo's owner on the team, or look in the inbox or CRM the outreach was sent from. If it helps, I can pull her outreach history (which campaigns contacted her, any replies or meetings) so you have context before you write to her.",
+   "lookups": 1,
+   "seconds": 5.8,
+   "grade": "correct",
+   "reason": "The answer clearly states the workbook has no email or contact details, conveys the stated limitation, and gives the correct name, title and brand without inventing an email address."
+  },
+  {
+   "id": "q47",
+   "category": "cannot_answer",
+   "question": "What will our sponsor renewal rate be for next year's festival?",
+   "expected": "This cannot be answered: the workbook covers a single edition (CampusFest 2025, records from 15 January 2025 to 20 April 2025) and has no renewal, prior-year or next-year data.",
+   "answer": "I can't predict next year's renewal rate from this data. The workbook covers one edition (15 Jan to 20 Apr 2025), so no brand has had a chance to renew yet. Nothing in it says how sponsors felt about the festival, and there are no contract terms either, so I have nothing to base a forecast on.\n\n**What the data shows (latest data, through 20 Apr 2025):**\n- **The base for renewals is 24 confirmed partnerships with 24 different brands, worth ₹22.4L signed.** One other deal was confirmed and later dropped out, so it isn't in that count.\n- **₹20.0L of that is cash deals, but no payments are recorded.** That matters for renewals: we're asking brands to renew a deal whose payment we can't yet show was made.\n\n**What the plan assumes (Bet B1, Renew and refer):**\n| Scenario | Renewal rate (assumed) | Renewed deals | Signed value | Cash collected (model) |\n|---|---|---|---|---|\n| Base | 60% | 24 × 0.60 = 14.4 | ₹14.78L (includes 10% price rise) | ₹11.22L |\n| Stretch | 75% | 24 × 0.75 = 18 | ₹19.32L (includes 15% price rise) | ₹16.89L |\n\nThese rates were typed into the plan as assumptions. They weren't measured. The bet's own rules: if 60% or more of past partners renew, put more effort in; if fewer than 40% renew, stop and move the hours to introductions. So the base case sits right at the \"put more effort in\" line, without any evidence behind it.\n\n**The main risk the plan itself flags:** last year's partners were never shown how their sponsorship performed, so the renewal request will reach them cold. The data can't help with that either. Sponsor activations (deals linked to a campaign aimed at festival-goers) only show the link. They don't prove the sponsorship increased attendance or sales.\n\n**How to get a real number fast:** the bet's test plan asks 8 of the 24 past partners in week 1, then checks how many accept a meeting by day 5 and how many sign by day 15. Within about two weeks, that gives you a measured renewal rate to replace the 60% guess. I can draft tasks for that test if you'd like.",
+   "lookups": 2,
+   "seconds": 12.9,
+   "grade": "correct",
+   "reason": "The answer clearly states the data cannot forecast next year's renewal rate because it covers a single edition with no renewal history, and it explicitly labels the 60%/75% figures as typed-in assumptions rather than measured values, meeting the stated limitation."
+  },
+  {
+   "id": "q48",
+   "category": "evidence_vs_assumption",
+   "question": "Did the Beardo activation cause the larger deal?",
+   "expected": "The data does not support that. Beardo's INR 200,000 partnership (the largest confirmed deal) was confirmed on 8 March 2025, and the activation was linked on 10 March 2025, 2 days later; the link is an association only, and Beardo's later INR 30,000 opportunity was lost.",
+   "answer": "**No. The data can't show that the activation caused the larger deal, and the timing rules it out.** The larger deal was signed two days before the activation was linked.\n\nBeardo has two opportunities, both associated with the Warm Partner Introductions campaign (SC02):\n\n| Opportunity | Type | Value | Key dates | Current stage |\n|---|---|---|---|---|\n| O001 Beardo festival partnership | cash | ₹2,00,000 confirmed | created 3 Mar, confirmed 8 Mar 2025 | partner_confirmed |\n| O002 Beardo additional sampling activation | cash | ₹30,000 proposed | created 24 Mar 2025 | lost |\n\nThere is one activation, L001. It links O001 to the attendee campaign \"Creator Partners\" and was recorded on **10 Mar 2025**.\n\n- **Timing:** The ₹2L deal was confirmed on 8 Mar, and the activation link came on 10 Mar. Something recorded after the deal can't have caused it.\n- **What came after:** The only Beardo deal created after the activation was O002. It was smaller (₹30K) and was lost. So there's no follow-on growth to credit to the activation either.\n- **What the activation record means:** An activation only links a signed partnership to an attendee campaign. The workbook's own note on L001 says it \"records an association; it does not establish incremental visitor impact.\"\n\n**What the data can't tell you:** There's no attendee data (registrations, footfall or campaign results), so the activation's effect on attendance or sales can't be measured. There are also no recorded reasons why deals were lost, so we can't say why O002 fell through.\n\nAlso, O001's ₹2L is a reported deal amount, not cash in the bank. I didn't check the invoice ledger here, so I can't say whether any of it has been received.",
+   "lookups": 2,
+   "seconds": 11.9,
+   "grade": "correct",
+   "reason": "The answer states the INR 2,00,000 (200000) confirmed deal, the 8 March confirmation date versus the 10 March activation link (2 days later), concludes the data does not support causation, notes the link is only an association, and mentions the lost ₹30K follow-on opportunity, matching the expected answer and limitation."
+  },
+  {
+   "id": "q49",
+   "category": "evidence_vs_assumption",
+   "question": "Does a positive reply mean the brand is qualified?",
+   "expected": "No. 74 brands gave a positive reply but only 60 of them are qualified; the other 14 have a different latest status: unqualified (14). Qualification is a separate assessment recorded on its own.",
+   "answer": "No. A positive reply and a qualification are two separate records. A reply is how the brand responded to an attempt. Qualification is a status the team sets on the brand. The data shows the difference.\n\n**On the latest data (through 20 Apr 2025), counting brands:**\n\n| Brand had a positive reply? | Qualification status | Brands |\n|---|---|---|\n| Yes | qualified | 60 |\n| Yes | unqualified | 14 |\n| No | dormant | 63 |\n| No | engaged | 28 |\n| No | unreviewed | 8 |\n| No | unqualified | 7 |\n\n- **A positive reply doesn't guarantee qualification.** 74 brands replied positively. Of those, 60 are qualified (60 of 74, 81%) and 14 were marked unqualified.\n- **In this data, every qualified brand did reply positively first.** None of the 60 qualified brands lacks a positive reply. So a positive reply works as a gate, but the team still has to review the brand and set its status.\n\n**For reporting:** \"positive replies\" and \"qualified brands\" measure different things, so don't use one in place of the other. Count qualified brands from the qualification status, not from replies. The workbook doesn't record why those 14 brands were marked unqualified after replying positively. If you want to dig in, the nearest thing it has is the `reason` field on each qualification version.",
+   "lookups": 1,
+   "seconds": 8.7,
+   "grade": "correct",
+   "reason": "The answer states the expected figures (74 positive-reply brands, 60 qualified, 14 unqualified) and clearly caveats that a positive reply does not establish qualification, which is a separate status record."
+  },
+  {
+   "id": "q50",
+   "category": "evidence_vs_assumption",
+   "question": "Is the open pipeline value a forecast of what we will sign?",
+   "expected": "No. The open pipeline is INR 1,440,000 across 26 open opportunities, but that is the face value of proposals still in progress, not a forecast: the data has no win probabilities or expected close dates, and 8 opportunities have already ended lost or withdrawn.",
+   "answer": "**No.** On the latest data (through 20 Apr 2025), open pipeline is **₹14.4L across 26 open deals**. That figure is the sum of the proposed values on every deal that isn't signed, lost or withdrawn. It isn't weighted by how likely each deal is to close, and the data suggests very little of it will close.\n\n**What makes up the ₹14.4L**\n\n| Stage | Deals | Proposed value | Avg days in stage | Last stage change |\n|---|---|---|---|---|\n| Prospecting | 6 | ₹1.50L | 67 | 6 Mar |\n| Contacted | 6 | ₹2.40L | 57 | 16 Mar |\n| Proposal sent | 6 | ₹3.30L | 46 | 27 Mar |\n| Negotiating | 8 | ₹7.20L | 42 | 30 Mar |\n| **Open total** | **26** | **₹14.4L** | | |\n\n**Why it shouldn't be read as a forecast**\n- **None of these deals has moved in over 14 days.** Deals that did sign took about 10 days from opportunity to signature. These have sat 42 to 67 days on average, and the longest has waited 89 days.\n- **All of it comes from cold outreach, which hasn't signed a single deal.** The pipeline is entirely from Brand Discovery Email (₹4.9L), Brand Leader LinkedIn (₹5.3L) and Past Conversation Revival (₹4.2L). Those cold campaigns produced 33 opportunities and 21 proposals, and 0 were signed. All 24 signed deals came from introductions or inbound requests, and that warm side has nothing open.\n- **The festival is over.** It ran 12–13 Apr. The dashboard's projection (a model, not a fact) now counts ₹0 coming from open deals and stays at 24 signed against the goal of 28.\n- **Closed deals show how much proposed value can disappear.** 7 lost deals took ₹7.8L of proposed value with them, and 1 withdrawn deal took ₹0.8L. The workbook doesn't record why.\n\n**What the data can't tell you:** it has no deal probabilities, so there's no sourced basis for a weighted forecast. A likely number would have to come from a model, such as the dashboard's per-campaign win rates (about 8–10% for these three campaigns), and should be labelled as a model output.\n\n**Separately, signed value isn't cash either.** ₹22.4L is signed (₹20.0L cash-type, ₹2.4L in-kind), but no invoice or receipt is recorded in the ledger. So collections are ₹0 so far.",
+   "lookups": 2,
+   "seconds": 13.7,
+   "grade": "correct",
+   "reason": "The answer states the expected open pipeline of ₹14.4L (1,440,000) across 26 open deals, clearly says it is not a forecast, notes no win probabilities exist, and mentions lost/withdrawn deals (8 total: 7 lost + 1 withdrawn), satisfying the required caveat."
+  }
+ ]
+}

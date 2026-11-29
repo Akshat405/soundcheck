@@ -1,0 +1,805 @@
+[
+  {
+    "id": "q01",
+    "category": "count",
+    "question": "How many sponsor brands are we tracking in total?",
+    "expected_answer": "There are 180 distinct sponsor brands in the data.",
+    "key_numbers": [
+      180
+    ],
+    "definition": "Distinct brand IDs in the brand list (labels are not keys); every one also has a qualification record.",
+    "alternatives": [],
+    "must_acknowledge": null
+  },
+  {
+    "id": "q02",
+    "category": "count",
+    "question": "How many sponsor contacts do we have on file?",
+    "expected_answer": "We have 270 contacts on file across 180 brands (90 brands have two contacts and 90 have one).",
+    "key_numbers": [
+      270
+    ],
+    "definition": "Distinct contact IDs in the contact list, whether or not they were ever contacted.",
+    "alternatives": [
+      {
+        "reading": "contacts that appear in at least one logged interaction (actually touched)",
+        "value": 202
+      }
+    ],
+    "must_acknowledge": null
+  },
+  {
+    "id": "q03",
+    "category": "count",
+    "question": "How many outreach attempts did we log in total across all sponsor campaigns?",
+    "expected_answer": "370 attempts were logged: 322 outbound outreach messages, 30 introductions received and 18 inbound partner-form submissions.",
+    "key_numbers": [
+      370
+    ],
+    "definition": "Distinct attempt IDs (one source touch each, with its follow-on events) after removing import retries.",
+    "alternatives": [
+      {
+        "reading": "only outbound outreach messages sent by the team (email and LinkedIn), excluding introductions received and inbound form submissions",
+        "value": 322
+      }
+    ],
+    "must_acknowledge": null
+  },
+  {
+    "id": "q04",
+    "category": "count",
+    "question": "How many replies did we get, and how do they break down by classification?",
+    "expected_answer": "131 replies: 79 positive, 44 neutral, 7 not interested and 1 wrong contact.",
+    "key_numbers": [
+      131,
+      79,
+      44,
+      7,
+      1
+    ],
+    "definition": "Distinct reply events after removing import retries, grouped by the recorded reply classification.",
+    "alternatives": [],
+    "must_acknowledge": null
+  },
+  {
+    "id": "q05",
+    "category": "count",
+    "question": "How many sponsor meetings were actually held?",
+    "expected_answer": "60 meetings were held (60 were booked, so every booked meeting took place).",
+    "key_numbers": [
+      60
+    ],
+    "definition": "Distinct meeting-held events (outcome attended); booked meetings are a separate event and are not added.",
+    "alternatives": [],
+    "must_acknowledge": null
+  },
+  {
+    "id": "q06",
+    "category": "count",
+    "question": "How many contacts have opted out of further outreach?",
+    "expected_answer": "7 opt-outs were recorded, from 7 different contacts at 7 brands, all in Brand Discovery Email; an opt-out applies to the contact, not the whole brand.",
+    "key_numbers": [
+      7
+    ],
+    "definition": "Distinct opt-out events (outcome do-not-contact) after removing import retries.",
+    "alternatives": [],
+    "must_acknowledge": null
+  },
+  {
+    "id": "q07",
+    "category": "count",
+    "question": "How many partnership opportunities do we have, and what stage is each at now?",
+    "expected_answer": "58 opportunities: 24 partner confirmed, 8 negotiating, 6 proposal sent, 6 contacted, 6 prospecting, 7 lost and 1 withdrawn.",
+    "key_numbers": [
+      58,
+      24,
+      8,
+      6,
+      6,
+      6,
+      7,
+      1
+    ],
+    "definition": "Each opportunity counted once at its latest stage version as of the end of the data (20 April 2025).",
+    "alternatives": [],
+    "must_acknowledge": null
+  },
+  {
+    "id": "q08",
+    "category": "as_of",
+    "question": "How many brands were qualified as of 1 February 2025?",
+    "expected_answer": "9 brands were qualified at the end of 1 February 2025.",
+    "key_numbers": [
+      9
+    ],
+    "definition": "Brands whose latest qualification version effective on or before the end of 1 Feb 2025 (IST) is qualified.",
+    "alternatives": [],
+    "must_acknowledge": null
+  },
+  {
+    "id": "q09",
+    "category": "as_of",
+    "question": "By the end of 14 Feb 2025, how many partnerships were confirmed and what was the confirmed value?",
+    "expected_answer": "2 partnerships were confirmed by the end of 14 February 2025, with a reported confirmed value of INR 170,000 (one of them was confirmed on 14 Feb itself).",
+    "key_numbers": [
+      2,
+      170000
+    ],
+    "definition": "Opportunities whose latest stage version effective on or before the end of 14 Feb 2025 (IST) is partner confirmed; value is the sum of their confirmed value.",
+    "alternatives": [],
+    "must_acknowledge": null
+  },
+  {
+    "id": "q10",
+    "category": "as_of",
+    "question": "How many confirmed partnerships did we have as of 1 March 2025, and what were they worth?",
+    "expected_answer": "10 confirmed partnerships worth INR 915,000 in reported value as of the end of 1 March 2025; that includes a deal that was withdrawn later in March, because the withdrawal had not happened yet.",
+    "key_numbers": [
+      10,
+      915000
+    ],
+    "definition": "Opportunities whose latest stage version effective on or before the end of 1 Mar 2025 (IST) is partner confirmed; later changes are ignored.",
+    "alternatives": [],
+    "must_acknowledge": null
+  },
+  {
+    "id": "q11",
+    "category": "as_of",
+    "question": "What was the open pipeline value as of 1 March 2025?",
+    "expected_answer": "Open pipeline stood at INR 1,390,000 across 23 open opportunities at the end of 1 March 2025.",
+    "key_numbers": [
+      1390000,
+      23
+    ],
+    "definition": "Sum of proposed value over opportunities whose latest stage as of the end of 1 Mar 2025 (IST) is prospecting, contacted, proposal sent or negotiating.",
+    "alternatives": [],
+    "must_acknowledge": null
+  },
+  {
+    "id": "q12",
+    "category": "as_of",
+    "question": "Which sponsor target plan was in force on 14 March 2025, and what were its goals?",
+    "expected_answer": "The Sponsor launch plan was in force: 40 qualified brands and 20 confirmed partnerships.",
+    "key_numbers": [
+      40,
+      20
+    ],
+    "definition": "The target version with the latest effective time on or before the end of 14 Mar 2025 (IST).",
+    "alternatives": [],
+    "must_acknowledge": null
+  },
+  {
+    "id": "q13",
+    "category": "as_of",
+    "question": "As of 14 March 2025, how far were we from the sponsor goals that applied at the time?",
+    "expected_answer": "Against the Sponsor launch plan, we had 53 qualified brands versus a goal of 40 (13 ahead) and 17 confirmed partnerships versus a goal of 20 (3 short).",
+    "key_numbers": [
+      53,
+      40,
+      13,
+      17,
+      20,
+      3
+    ],
+    "definition": "Qualified brands and confirmed partnerships as of the end of 14 Mar 2025 compared with the target version in force on that day.",
+    "alternatives": [],
+    "must_acknowledge": null
+  },
+  {
+    "id": "q14",
+    "category": "as_of",
+    "question": "As of 15 March 2025, which target plan applied and what was the gap to each goal?",
+    "expected_answer": "The Sponsor revised plan applied from that morning (goals 55 qualified brands and 28 confirmed partnerships): we had 55 qualified brands, exactly on goal, and 17 confirmed partnerships, 11 short.",
+    "key_numbers": [
+      55,
+      28,
+      17,
+      11
+    ],
+    "definition": "State at the end of 15 Mar 2025 (IST) compared with the target version effective by then; the revised plan took effect at 09:00 that day.",
+    "alternatives": [],
+    "must_acknowledge": null
+  },
+  {
+    "id": "q15",
+    "category": "as_of",
+    "question": "What was the confirmed partnership value as of 31 March 2025?",
+    "expected_answer": "Reported confirmed value was INR 2,090,000 from 23 confirmed partnerships at the end of 31 March 2025; the deal withdrawn on 20 March no longer counts and the one confirmed on 31 March does.",
+    "key_numbers": [
+      2090000,
+      23
+    ],
+    "definition": "Sum of confirmed value over opportunities whose latest stage as of the end of 31 Mar 2025 (IST) is partner confirmed.",
+    "alternatives": [],
+    "must_acknowledge": null
+  },
+  {
+    "id": "q16",
+    "category": "as_of",
+    "question": "On 11 April 2025, the day before the festival, what was the open pipeline value and how much had been confirmed?",
+    "expected_answer": "Open pipeline was INR 1,440,000 across 26 open opportunities, and 24 partnerships were confirmed with a reported value of INR 2,240,000.",
+    "key_numbers": [
+      1440000,
+      26,
+      2240000,
+      24
+    ],
+    "definition": "Latest stage per opportunity as of the end of 11 Apr 2025 (IST): open = prospecting, contacted, proposal sent or negotiating (proposed value); confirmed = partner confirmed (confirmed value).",
+    "alternatives": [],
+    "must_acknowledge": null
+  },
+  {
+    "id": "q17",
+    "category": "population",
+    "question": "How many outreach attempts did we make, how many different brands did they reach, and how many different contacts?",
+    "expected_answer": "370 attempts reached 180 distinct brands through 202 distinct contacts; repeated attempts to the same brand or person are not new brands or contacts.",
+    "key_numbers": [
+      370,
+      180,
+      202
+    ],
+    "definition": "Attempts = distinct attempt IDs; brands and contacts = distinct brand and contact IDs appearing in any logged interaction, after removing import retries.",
+    "alternatives": [
+      {
+        "reading": "outbound outreach messages only (excluding introductions received and inbound forms): attempts / brands / contacts",
+        "value": [
+          322,
+          141,
+          156
+        ]
+      }
+    ],
+    "must_acknowledge": null
+  },
+  {
+    "id": "q18",
+    "category": "population",
+    "question": "How many brands have replied to us, and how does that compare with the number of replies?",
+    "expected_answer": "109 brands have replied; they account for 131 replies from 125 contacts, so replies are not the same as responding brands.",
+    "key_numbers": [
+      109,
+      131
+    ],
+    "definition": "Responding brands = distinct brands with at least one reply of any classification; replies = distinct reply events.",
+    "alternatives": [],
+    "must_acknowledge": null
+  },
+  {
+    "id": "q19",
+    "category": "population",
+    "question": "How many brands gave us a positive reply, and how many brands are qualified?",
+    "expected_answer": "74 brands gave at least one positive reply (79 positive replies), but only 60 brands are qualified; 14 brands with a positive reply are not qualified.",
+    "key_numbers": [
+      74,
+      60,
+      14
+    ],
+    "definition": "Positive-reply brands = distinct brands with a reply classified positive; qualified = brands whose latest qualification is qualified as of 20 April 2025.",
+    "alternatives": [],
+    "must_acknowledge": null
+  },
+  {
+    "id": "q20",
+    "category": "population",
+    "question": "How many brands were touched by more than one sponsor campaign?",
+    "expected_answer": "12 of the 180 brands have interactions from more than one sponsor campaign (each from exactly 2); the other 168 were touched by a single campaign.",
+    "key_numbers": [
+      12
+    ],
+    "definition": "Brands with logged interactions under two or more distinct sponsor campaign IDs.",
+    "alternatives": [],
+    "must_acknowledge": null
+  },
+  {
+    "id": "q21",
+    "category": "population",
+    "question": "How many opportunities do we have versus how many brands have an opportunity?",
+    "expected_answer": "58 opportunities belong to 57 brands, because Beardo has two separate opportunities.",
+    "key_numbers": [
+      58,
+      57
+    ],
+    "definition": "Opportunities = distinct opportunity IDs; brands = distinct brand IDs among those opportunities.",
+    "alternatives": [],
+    "must_acknowledge": null
+  },
+  {
+    "id": "q22",
+    "category": "population",
+    "question": "How many partnerships were ever confirmed, versus how many are still confirmed now?",
+    "expected_answer": "25 opportunities reached confirmed at some point, but 24 are confirmed now: Cobalt Learning was confirmed on 25 February 2025 (INR 80,000) and then withdrawn on 20 March 2025.",
+    "key_numbers": [
+      25,
+      24
+    ],
+    "definition": "Ever confirmed = opportunities with any partner-confirmed version; currently confirmed = opportunities whose latest version is partner confirmed as of 20 April 2025.",
+    "alternatives": [],
+    "must_acknowledge": null
+  },
+  {
+    "id": "q23",
+    "category": "calculation",
+    "question": "What is the reply rate for each sponsor campaign? Please show the numerator and denominator.",
+    "expected_answer": "Replied attempts over attempts: Brand Discovery Email 38/224 = 17.0%; Warm Partner Introductions 9/9 = 100.0%; Brand Leader LinkedIn 33/54 = 61.1%; Partner Interest Form 18/18 = 100.0%; Creator Network Referrals 21/21 = 100.0%; Past Conversation Revival 12/44 = 27.3%. Overall 131/370 = 35.4%.",
+    "key_numbers": [
+      38,
+      224,
+      0.17,
+      9,
+      9,
+      1,
+      33,
+      54,
+      0.611,
+      18,
+      18,
+      1,
+      21,
+      21,
+      1,
+      12,
+      44,
+      0.273
+    ],
+    "definition": "Per campaign, attempts that received a reply (any classification) divided by all attempts logged for that campaign, after removing import retries.",
+    "alternatives": [
+      {
+        "reading": "brand-level reply rate: distinct brands that replied divided by distinct brands touched by the campaign",
+        "value": [
+          {
+            "campaign": "Brand Discovery Email",
+            "replied_brands": 34,
+            "brands": 91,
+            "rate": 0.374
+          },
+          {
+            "campaign": "Warm Partner Introductions",
+            "replied_brands": 8,
+            "brands": 8,
+            "rate": 1
+          },
+          {
+            "campaign": "Brand Leader LinkedIn",
+            "replied_brands": 30,
+            "brands": 37,
+            "rate": 0.811
+          },
+          {
+            "campaign": "Partner Interest Form",
+            "replied_brands": 17,
+            "brands": 17,
+            "rate": 1
+          },
+          {
+            "campaign": "Creator Network Referrals",
+            "replied_brands": 19,
+            "brands": 19,
+            "rate": 1
+          },
+          {
+            "campaign": "Past Conversation Revival",
+            "replied_brands": 10,
+            "brands": 20,
+            "rate": 0.5
+          }
+        ]
+      }
+    ],
+    "must_acknowledge": null
+  },
+  {
+    "id": "q24",
+    "category": "calculation",
+    "question": "What share of our signed sponsorship value is cash versus in-kind?",
+    "expected_answer": "Of INR 2,240,000 signed, INR 2,000,000 (89.3%) is cash across 20 deals and INR 240,000 (10.7%) is in-kind across 4 deals; this is the proposed support type, not evidence of money received.",
+    "key_numbers": [
+      2000000,
+      0.893,
+      240000,
+      0.107
+    ],
+    "definition": "Confirmed value of currently confirmed opportunities, split by the support type recorded on the opportunity.",
+    "alternatives": [],
+    "must_acknowledge": null
+  },
+  {
+    "id": "q25",
+    "category": "calculation",
+    "question": "What is the average and the median value of a confirmed deal?",
+    "expected_answer": "Across the 24 confirmed deals the average is INR 93,333.33 and the median is INR 92,500.",
+    "key_numbers": [
+      93333.33,
+      92500
+    ],
+    "definition": "Mean and median of confirmed value over opportunities whose latest stage is partner confirmed.",
+    "alternatives": [
+      {
+        "reading": "all 25 opportunities that were ever confirmed, including the one later withdrawn: mean / median",
+        "value": [
+          92800,
+          90000
+        ]
+      }
+    ],
+    "must_acknowledge": null
+  },
+  {
+    "id": "q26",
+    "category": "calculation",
+    "question": "What is the median number of days from creating an opportunity to its first confirmation?",
+    "expected_answer": "The median is 10 days across the 24 confirmed deals (range 5 to 13 days).",
+    "key_numbers": [
+      10
+    ],
+    "definition": "Calendar days (IST dates) from the opportunity's creation to its earliest partner-confirmed version, over currently confirmed opportunities.",
+    "alternatives": [
+      {
+        "reading": "exact elapsed time including hours rather than calendar days",
+        "value": 10.125
+      }
+    ],
+    "must_acknowledge": null
+  },
+  {
+    "id": "q27",
+    "category": "calculation",
+    "question": "For our confirmed deals, how many days on average pass between a brand's first touch and its first confirmation?",
+    "expected_answer": "On average 15.79 days (379 days over 24 confirmed deals, about 15.8 days), ranging from 5 to 19 days.",
+    "key_numbers": [
+      15.79
+    ],
+    "definition": "Calendar days (IST dates) from the brand's earliest logged interaction of any kind to the earliest partner-confirmed version of its opportunity, averaged over currently confirmed opportunities.",
+    "alternatives": [
+      {
+        "reading": "exact elapsed time including hours rather than calendar days",
+        "value": 15.875
+      },
+      {
+        "reading": "calendar days over all 25 opportunities ever confirmed, including the one later withdrawn",
+        "value": 15.8
+      }
+    ],
+    "must_acknowledge": null
+  },
+  {
+    "id": "q28",
+    "category": "calculation",
+    "question": "How much sponsorship value was signed in the 30 days before the festival started, and what share of all signed value is that?",
+    "expected_answer": "INR 880,000 from 9 deals was confirmed in the 30 days before the festival opened on 12 April 2025 (that is, on or after 13 March 2025), which is 39.3% of the INR 2,240,000 signed.",
+    "key_numbers": [
+      880000,
+      0.393
+    ],
+    "definition": "Currently confirmed opportunities whose first confirmation fell within 30 days before the festival start, by confirmed value, divided by total current confirmed value.",
+    "alternatives": [
+      {
+        "reading": "strictly fewer than 30 calendar days before the start date (excludes deals confirmed on 13 March 2025): value / share",
+        "value": [
+          815000,
+          0.364
+        ]
+      }
+    ],
+    "must_acknowledge": null
+  },
+  {
+    "id": "q29",
+    "category": "calculation",
+    "question": "What is the confirmed sponsorship value for each sponsor campaign?",
+    "expected_answer": "Creator Network Referrals INR 785,000 (9 deals); Warm Partner Introductions INR 785,000 (8 deals); Partner Interest Form INR 670,000 (7 deals). Brand Discovery Email, Brand Leader LinkedIn and Past Conversation Revival have no confirmed value. This is association by originating campaign, not proof the campaign caused the deal.",
+    "key_numbers": [
+      785000,
+      9,
+      785000,
+      8,
+      670000,
+      7
+    ],
+    "definition": "Confirmed value of currently confirmed opportunities grouped by the originating campaign recorded on the opportunity.",
+    "alternatives": [],
+    "must_acknowledge": null
+  },
+  {
+    "id": "q30",
+    "category": "calculation",
+    "question": "How does confirmed sponsorship value break down by brand industry?",
+    "expected_answer": "Food and beverage INR 550,000 (6 deals); Mobility INR 490,000 (5 deals); Consumer products INR 450,000 (5 deals); Media INR 285,000 (4 deals); Education INR 265,000 (3 deals); Personal care INR 200,000 (1 deal).",
+    "key_numbers": [
+      550000,
+      490000,
+      450000,
+      285000,
+      265000,
+      200000
+    ],
+    "definition": "Confirmed value of currently confirmed opportunities grouped by the industry of the opportunity's brand.",
+    "alternatives": [],
+    "must_acknowledge": null
+  },
+  {
+    "id": "q31",
+    "category": "comparison",
+    "question": "Which sponsor campaign has brought in the most confirmed value?",
+    "expected_answer": "It is a tie: Creator Network Referrals and Warm Partner Introductions each have INR 785,000 of confirmed value (9 and 8 deals respectively), so neither is ahead on value; the link to the campaign is observational.",
+    "key_numbers": [
+      785000
+    ],
+    "definition": "Confirmed value of currently confirmed opportunities by originating campaign; highest total wins, ties reported as ties.",
+    "alternatives": [
+      {
+        "reading": "most confirmed partnerships by count rather than value",
+        "value": "Creator Network Referrals (9 deals)"
+      }
+    ],
+    "must_acknowledge": null
+  },
+  {
+    "id": "q32",
+    "category": "comparison",
+    "question": "Which sponsor campaigns have no confirmed partnerships, and how many outreach attempts did they make?",
+    "expected_answer": "Brand Discovery Email (224 attempts), Brand Leader LinkedIn (54 attempts) and Past Conversation Revival (44 attempts) have no confirmed partnerships today; together they made 322 of the 370 attempts (87.0%).",
+    "key_numbers": [
+      224,
+      54,
+      44,
+      322
+    ],
+    "definition": "Campaigns that are the originating campaign of no currently confirmed opportunity; attempts = distinct attempt IDs logged for the campaign.",
+    "alternatives": [
+      {
+        "reading": "campaigns that never had a confirmed partnership at any time (one LinkedIn-originated deal was confirmed and later withdrawn): campaigns / total attempts",
+        "value": [
+          [
+            "Brand Discovery Email",
+            "Past Conversation Revival"
+          ],
+          268
+        ]
+      }
+    ],
+    "must_acknowledge": null
+  },
+  {
+    "id": "q33",
+    "category": "comparison",
+    "question": "Which team member owns the most sponsor brands, and what share of all brands is that?",
+    "expected_answer": "Kabir Shah owns 126 of the 180 brands, which is 70.0% (Riya Kapoor 35; Nisha Rao 19).",
+    "key_numbers": [
+      126,
+      0.7
+    ],
+    "definition": "Brands grouped by the responsible owner recorded on the brand list.",
+    "alternatives": [],
+    "must_acknowledge": null
+  },
+  {
+    "id": "q34",
+    "category": "comparison",
+    "question": "How do signed deals that originated from introductions and the inbound web form compare with those from email and LinkedIn?",
+    "expected_answer": "All 24 signed deals, worth INR 2,240,000, originated from introductions (17 deals, INR 1,570,000) and the inbound web form (7 deals, INR 670,000); email and LinkedIn campaigns have no signed deals and INR 0, despite making 322 of the 370 attempts.",
+    "key_numbers": [
+      24,
+      2240000
+    ],
+    "definition": "Currently confirmed opportunities grouped by the channel of their originating campaign: introduction plus web inbound versus email plus LinkedIn; an observational split, not a causal one.",
+    "alternatives": [
+      {
+        "reading": "email + LinkedIn counted on an ever-confirmed basis (one LinkedIn-originated deal was confirmed, then withdrawn): deals / value at confirmation",
+        "value": [
+          1,
+          80000
+        ]
+      }
+    ],
+    "must_acknowledge": null
+  },
+  {
+    "id": "q35",
+    "category": "comparison",
+    "question": "Which team member owns the confirmed partnerships worth the most, and how does that compare with the others?",
+    "expected_answer": "Riya Kapoor owns 10 confirmed partnerships worth INR 1,075,000 (48.0% of the total), ahead of Nisha Rao with INR 725,000 (9 deals) and Meera Iyer with INR 440,000 (5 deals).",
+    "key_numbers": [
+      1075000,
+      10
+    ],
+    "definition": "Currently confirmed opportunities grouped by the owner on the opportunity's latest version (opportunity owner, not brand owner).",
+    "alternatives": [
+      {
+        "reading": "grouped by the owner of the brand rather than the owner of the opportunity",
+        "value": {
+          "Nisha Rao": 785000,
+          "Riya Kapoor": 785000,
+          "Kabir Shah": 670000
+        }
+      }
+    ],
+    "must_acknowledge": null
+  },
+  {
+    "id": "q36",
+    "category": "target",
+    "question": "Did we hit the qualified-brands goal by the end of the period?",
+    "expected_answer": "Yes. 60 brands were qualified at the end of the data (20 April 2025) against the Sponsor revised plan goal of 55, so the goal was beaten by 5.",
+    "key_numbers": [
+      60,
+      55,
+      5
+    ],
+    "definition": "Brands whose latest qualification is qualified at the end of the data versus the goal in the target version in force at that time.",
+    "alternatives": [],
+    "must_acknowledge": null
+  },
+  {
+    "id": "q37",
+    "category": "target",
+    "question": "Did we hit the confirmed-partnerships goal by the end?",
+    "expected_answer": "No. 24 partnerships were confirmed at the end of the data (20 April 2025) against the Sponsor revised plan goal of 28, a shortfall of 4 (85.7% of goal).",
+    "key_numbers": [
+      24,
+      28,
+      4
+    ],
+    "definition": "Opportunities whose latest stage is partner confirmed at the end of the data versus the goal in the target version in force at that time.",
+    "alternatives": [
+      {
+        "reading": "measured against the original launch-plan goal of 20, which was superseded in March",
+        "value": "met (24 vs 20)"
+      }
+    ],
+    "must_acknowledge": null
+  },
+  {
+    "id": "q38",
+    "category": "target",
+    "question": "When did the sponsor goals change, and what did they change to?",
+    "expected_answer": "The goals changed once, on 15 March 2025 at 09:00 IST: the Sponsor launch plan (40 qualified brands, 20 confirmed partnerships) was replaced by the Sponsor revised plan (55 qualified brands, 28 confirmed partnerships).",
+    "key_numbers": [
+      40,
+      20,
+      55,
+      28
+    ],
+    "definition": "Target versions ordered by their effective time; each is a full replacement of the previous one.",
+    "alternatives": [],
+    "must_acknowledge": null
+  },
+  {
+    "id": "q39",
+    "category": "data_quality",
+    "question": "Which sheets contain duplicate rows from import retries, and how many in each?",
+    "expected_answer": "Three sheets have exact repeats of the same ID: Sponsor interactions 3 (953 rows, 950 unique); Brand qualification 1 (434 rows, 433 unique); Opportunity history 2 (230 rows, 228 unique). No other sheet has duplicates.",
+    "key_numbers": [
+      3,
+      1,
+      2
+    ],
+    "definition": "Rows that exactly repeat an earlier row with the same stable ID (interaction ID or history ID); counted as extra copies beyond the first.",
+    "alternatives": [],
+    "must_acknowledge": null
+  },
+  {
+    "id": "q40",
+    "category": "data_quality",
+    "question": "How many rows in total would be double-counted if we did not deduplicate the data?",
+    "expected_answer": "6 rows across the workbook are exact import-retry copies and would be double-counted; all are identical to the original row, so none conflict.",
+    "key_numbers": [
+      6
+    ],
+    "definition": "Total extra copies of rows sharing a stable ID across all sheets (every repeat is an exact copy).",
+    "alternatives": [],
+    "must_acknowledge": null
+  },
+  {
+    "id": "q41",
+    "category": "data_quality",
+    "question": "Which brands are affected by the duplicated import rows, and how many extra rows does each have?",
+    "expected_answer": "3 brands are affected: Beardo (3), Mosaic Mobility (2), Bramble Living (1); counting these rows twice would inflate those brands' touches and history.",
+    "key_numbers": [
+      3,
+      2,
+      1
+    ],
+    "definition": "Extra copies of rows with a repeated stable ID, grouped by the brand on the row.",
+    "alternatives": [],
+    "must_acknowledge": null
+  },
+  {
+    "id": "q42",
+    "category": "cannot_answer",
+    "question": "How much sponsorship cash has actually landed in our bank account so far?",
+    "expected_answer": "This cannot be answered from the data: there are no payment or bank-receipt records. The only figure is the reported confirmed partnership value (INR 2,240,000), which is not proof of money received.",
+    "key_numbers": [],
+    "definition": "No field records payments, invoices or bank receipts; confirmed value is a reported amount only.",
+    "alternatives": [],
+    "must_acknowledge": "The data has no record of cash receipts; confirmed value is a reported amount and is not proof of payment or bank receipt."
+  },
+  {
+    "id": "q43",
+    "category": "cannot_answer",
+    "question": "How many extra attendees did the Beardo activation bring to the festival?",
+    "expected_answer": "This cannot be answered: the workbook has no attendee numbers at all. The 3 activation records (Beardo, Maple Devices, Mosaic Mobility) only link a sponsor to an attendee campaign and do not establish any incremental attendance.",
+    "key_numbers": [],
+    "definition": "Activations record an association between a confirmed sponsorship and an attendee campaign, with no attendance or outcome measures.",
+    "alternatives": [],
+    "must_acknowledge": "There is no attendance data in this workbook, and an activation link is an association that does not establish causal or incremental attendee impact."
+  },
+  {
+    "id": "q44",
+    "category": "cannot_answer",
+    "question": "Why did we lose the deals that are marked as lost?",
+    "expected_answer": "The data cannot say why: 7 opportunities are marked lost, but the opportunity history records only the stage, values, owner and date, with no loss reason. Brand qualification reasons are a separate record and do not explain a lost deal.",
+    "key_numbers": [],
+    "definition": "Opportunity records hold stage changes without any reason field.",
+    "alternatives": [],
+    "must_acknowledge": "No loss reason is recorded for opportunities; the stage history shows that and when a deal was lost, not why, and qualification reasons are a different business record."
+  },
+  {
+    "id": "q45",
+    "category": "cannot_answer",
+    "question": "What did the sponsor campaigns cost, and what is the ROI of each one?",
+    "expected_answer": "This cannot be answered: the workbook has no cost or spend figures for the sponsor campaigns, so neither cost nor ROI can be computed. Only attempts, replies and reported confirmed value by originating campaign are available.",
+    "key_numbers": [],
+    "definition": "No field records campaign cost, spend or budget.",
+    "alternatives": [],
+    "must_acknowledge": "There is no cost or spend data for sponsor campaigns in this workbook, so cost and ROI cannot be calculated."
+  },
+  {
+    "id": "q46",
+    "category": "cannot_answer",
+    "question": "What is the email address for Aanya Bhat at Beardo?",
+    "expected_answer": "The data does not contain it: contact records hold only a name, job title and brand (Aanya Bhat is Partnerships Manager at Beardo), with no email address or phone number.",
+    "key_numbers": [],
+    "definition": "Contact records have no email, phone or other contact-detail fields.",
+    "alternatives": [],
+    "must_acknowledge": "No email addresses or other contact details are stored; only name, job title and brand."
+  },
+  {
+    "id": "q47",
+    "category": "cannot_answer",
+    "question": "What will our sponsor renewal rate be for next year's festival?",
+    "expected_answer": "This cannot be answered: the workbook covers a single edition (CampusFest 2025, records from 15 January 2025 to 20 April 2025) and has no renewal, prior-year or next-year data.",
+    "key_numbers": [],
+    "definition": "Only one event edition is covered, with no renewal or multi-year sponsor history.",
+    "alternatives": [],
+    "must_acknowledge": "The data covers one festival edition only; there is no renewal or prior-year history from which to measure or forecast a renewal rate."
+  },
+  {
+    "id": "q48",
+    "category": "evidence_vs_assumption",
+    "question": "Did the Beardo activation cause the larger deal?",
+    "expected_answer": "The data does not support that. Beardo's INR 200,000 partnership (the largest confirmed deal) was confirmed on 8 March 2025, and the activation was linked on 10 March 2025, 2 days later; the link is an association only, and Beardo's later INR 30,000 opportunity was lost.",
+    "key_numbers": [
+      200000
+    ],
+    "definition": "Beardo's confirmed opportunity value and confirmation date compared with the date its activation link became effective.",
+    "alternatives": [],
+    "must_acknowledge": "An activation link records an association and does not establish causal uplift; here the activation was also linked after the deal was already confirmed, so it cannot be shown to have caused it."
+  },
+  {
+    "id": "q49",
+    "category": "evidence_vs_assumption",
+    "question": "Does a positive reply mean the brand is qualified?",
+    "expected_answer": "No. 74 brands gave a positive reply but only 60 of them are qualified; the other 14 have a different latest status: unqualified (14). Qualification is a separate assessment recorded on its own.",
+    "key_numbers": [
+      74,
+      60,
+      14
+    ],
+    "definition": "Brands with at least one reply classified positive, cross-checked against each brand's latest qualification status.",
+    "alternatives": [],
+    "must_acknowledge": "A positive reply alone does not establish qualification (or a confirmed partnership); qualification is a separate business record and must be read from the qualification history."
+  },
+  {
+    "id": "q50",
+    "category": "evidence_vs_assumption",
+    "question": "Is the open pipeline value a forecast of what we will sign?",
+    "expected_answer": "No. The open pipeline is INR 1,440,000 across 26 open opportunities, but that is the face value of proposals still in progress, not a forecast: the data has no win probabilities or expected close dates, and 8 opportunities have already ended lost or withdrawn.",
+    "key_numbers": [
+      1440000,
+      26
+    ],
+    "definition": "Sum of proposed value over opportunities whose latest stage is prospecting, contacted, proposal sent or negotiating as of 20 April 2025.",
+    "alternatives": [],
+    "must_acknowledge": "Open pipeline is a sum of proposed face values, not a probability-weighted forecast; the data contains no win likelihoods, and proposed value is neither confirmed value nor cash."
+  }
+]

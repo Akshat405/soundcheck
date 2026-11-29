@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CampusFest sponsorship growth strategy · Akshat Karkar</title>
+<style>
+  /* Three 16:9 slides at 1920 x 1080. Smallest text on any slide is 26px (13pt on a 13.33in slide). */
+  /* Aleo (SIL Open Font License), static weights so the PDF embeds real outlines. */
+  @font-face { font-family: "Aleo"; src: url("fonts/aleo-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "Aleo"; src: url("fonts/aleo-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
+  @page { size: 1920px 1080px; margin: 0; }
+  :root { --ink:#1b1b1b; --soft:#3f4548; --mute:#7b8487; --red:#f40000; --mist:#dff0f0; --fog:#bdd5da; --wash:#f4f4f4; --line:#d9e2e4; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; }
+  body { font-family: "Aleo", Georgia, serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slide { position: relative; width: 1920px; height: 1080px; overflow: hidden; page-break-after: always; break-after: page; padding: 50px 80px 0; }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+  b, strong { font-weight: 800; }
+  .red { color: var(--red); }
+  .mute { color: var(--mute); }
+  .eyebrow { font-weight: 800; font-size: 26px; letter-spacing: .22em; text-transform: uppercase; color: var(--red); }
+  .eyebrow.grey { color: var(--mute); }
+  h1 { font-weight: 800; font-size: 80px; line-height: 1.03; letter-spacing: -.012em; }
+  h1.sm { font-size: 62px; }
+  .rule { width: 190px; height: 13px; border-radius: 13px; background: var(--red); margin-top: 24px; }
+  .lede { font-size: 31px; line-height: 1.28; color: var(--soft); font-weight: 400; }
+  .card { border-radius: 30px; background: var(--mist); padding: 30px 34px; }
+  .card.fog { background: var(--fog); }
+  .card.wash { background: var(--wash); }
+  .card.redbg { background: var(--red); color: #fff; }
+  .card h3 { font-weight: 800; font-size: 35px; line-height: 1.1; }
+  .bar { width: 96px; height: 9px; border-radius: 9px; background: var(--red); margin: 13px 0 15px; }
+  ul.dots { list-style: none; }
+  ul.dots li { position: relative; padding-left: 28px; font-size: 26.5px; line-height: 1.27; margin-bottom: 9px; color: var(--ink); }
+  ul.dots li::before { content: ""; position: absolute; left: 2px; top: 13px; width: 11px; height: 11px; border-radius: 50%; background: var(--red); }
+  .pill { display: inline-flex; align-items: center; justify-content: center; height: 46px; padding: 0 17px; border-radius: 23px; font-weight: 800; font-size: 26px; letter-spacing: .02em; white-space: nowrap; }
+  .pill.red { background: var(--red); color: #fff; }
+  .pill.ink { background: var(--ink); color: #fff; }
+  .pill.fog { background: var(--fog); color: var(--ink); }
+  .pill.line { border: 3px solid var(--ink); color: var(--ink); background: #fff; }
+
+  /* ---- slide 1 ---- */
+  .top { display: flex; justify-content: space-between; align-items: baseline; }
+  .hero { display: grid; grid-template-columns: 1fr 600px; gap: 44px; margin-top: 14px; align-items: start; }
+  .ladder { border-radius: 30px; background: var(--mist); padding: 6px 30px; }
+  .ladder .row { display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 3px 0; border-bottom: 2px solid #c9e0e2; }
+  .ladder .row:last-child { border-bottom: 0; }
+  .ladder .k { font-size: 26px; line-height: 1.08; }
+  .ladder .k b { display: block; font-size: 28px; }
+  .ladder .v { font-weight: 800; font-size: 42px; letter-spacing: -.01em; }
+  .ladder .row.base { background: var(--red); color: #fff; margin: 2px -30px; padding: 5px 30px; border: 0; border-radius: 22px; }
+  .ladder .row.base .v { font-size: 50px; }
+  .funnel { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 20px; }
+  .funnel::before { content: ""; position: absolute; left: 10%; right: 10%; top: 70px; height: 9px; background: var(--red); }
+  .step { position: relative; text-align: center; }
+  .ring { position: relative; z-index: 1; width: 150px; height: 150px; margin: 0 auto; border-radius: 50%; border: 6px solid var(--red); background: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 58px; color: var(--red); letter-spacing: -.02em; }
+  .ring.fill { background: var(--red); color: #fff; font-size: 41px; }
+  .step .name { font-weight: 800; font-size: 32px; margin-top: 8px; line-height: 1.1; }
+  .step .sub { font-size: 26px; line-height: 1.2; color: var(--soft); margin-top: 2px; }
+  .conv { position: absolute; top: 20px; left: 100%; transform: translateX(-50%); z-index: 2; background: #fff; padding: 0 12px; font-weight: 800; font-size: 28px; color: var(--ink); }
+  .formula { text-align: center; font-size: 30px; margin-top: 12px; color: var(--ink); }
+  .formula b { color: var(--red); }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 18px; }
+  .three .card { padding: 22px 28px 14px; }
+  .three .card h3 { font-size: 33px; }
+  .three .bar { margin: 10px 0 12px; }
+
+  /* ---- slides 2 and 3: row tables ---- */
+  .tbl { margin-top: 20px; }
+  .tr { display: grid; align-items: center; column-gap: 20px; }
+  .th { font-weight: 800; font-size: 26px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); padding: 0 26px 8px; }
+  .row { border-radius: 26px; background: var(--mist); padding: 11px 26px; margin-bottom: 9px; }
+  .row.alt { background: var(--fog); }
+  .num { width: 72px; height: 72px; border-radius: 50%; border: 5px solid var(--red); color: var(--red); background: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 40px; }
+  .bet b.name { display: block; font-size: 32px; line-height: 1.08; }
+  .bet span { display: block; font-size: 26px; line-height: 1.19; color: var(--soft); margin-top: 3px; }
+  .adds b { display: block; font-size: 40px; line-height: 1; letter-spacing: -.01em; }
+  .adds span, .cost span { display: block; font-size: 26px; color: var(--soft); margin-top: 5px; line-height: 1.15; }
+  .cost b { display: block; font-size: 29px; line-height: 1.1; }
+  .test { font-size: 26px; line-height: 1.19; }
+  .test b { font-weight: 800; }
+  .s2 { grid-template-columns: 72px 590px 205px 190px 300px 1fr; }
+  .strip { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 12px; }
+  .strip .card { padding: 16px 28px 18px; }
+  .strip h3 { font-size: 30px; }
+  .strip p { font-size: 26px; line-height: 1.22; margin-top: 4px; }
+  .x { color: var(--red); font-weight: 800; }
+  .strip .card.redbg .x { color: #fff; }
+
+  .s3 { grid-template-columns: 440px 300px 1fr 1fr 1fr; column-gap: 22px; }
+  .s3 .cell { font-size: 26px; line-height: 1.19; }
+  .s3 .cell b.name { display: block; font-size: 31px; line-height: 1.08; margin-bottom: 3px; }
+  .s3 .cell .risk { color: var(--soft); }
+  .tag { display: inline-block; font-weight: 800; font-size: 26px; letter-spacing: .1em; }
+  .th .tag.sc { color: #0b7a5c; } .th .tag.ch { color: #b06a00; } .th .tag.st { color: var(--red); }
+  .s3 .cell.when { font-weight: 400; }
+  .proof { display: grid; grid-template-columns: 800px 1fr; gap: 24px; margin-top: 16px; }
+  .proof .card { padding: 20px 30px 22px; }
+  .proof h3 { font-size: 34px; line-height: 1.12; }
+  .proof p { font-size: 26px; line-height: 1.22; margin-top: 6px; }
+  .proof .big { font-weight: 800; font-size: 26px; letter-spacing: .2em; text-transform: uppercase; opacity: .9; margin-bottom: 6px; }
+</style>
+</head>
+<body>
+
+<!-- ===================== SLIDE 1 ===================== -->
+<section class="slide">
+  <div class="top">
+    <div class="eyebrow">Sponsorship cash · CampusFest, next edition · Mumbai</div>
+    <div class="eyebrow grey">Akshat Karkar · IIT Bombay</div>
+  </div>
+  <div class="hero">
+    <div>
+      <h1><span class="red">₹41 lakh</span> in the bank before the gates open.</h1>
+      <div class="rule"></div>
+      <p class="lede" style="margin-top:20px">Last edition signed ₹22.4L from 24 sponsors and recorded signatures, not receipts. This plan triples what lands in time, on last edition's own rates.</p>
+    </div>
+    <div class="ladder">
+      <div class="row"><div class="k"><b>Status quo</b>same deals, net-30 terms</div><div class="v">₹12.5L</div></div>
+      <div class="row"><div class="k"><b>Floor</b>only bets 1 and 2 work</div><div class="v">₹28.2L</div></div>
+      <div class="row base"><div class="k"><b>Base</b>48 deals, 4 people closing</div><div class="v">₹40.9L</div></div>
+      <div class="row"><div class="k"><b>Stretch</b>capped at 55 sponsor slots</div><div class="v">₹66.5L</div></div>
+    </div>
+  </div>
+
+  <div class="funnel">
+    <div class="step"><div class="ring">90</div><div class="name">Prospects</div><div class="sub">partners, intros, inbound</div><div class="conv">81%</div></div>
+    <div class="step"><div class="ring">73</div><div class="name">Conversations</div><div class="sub">meeting held</div><div class="conv">69%</div></div>
+    <div class="step"><div class="ring">50</div><div class="name">Proposals</div><div class="sub">priced from a rate card</div><div class="conv">96%</div></div>
+    <div class="step"><div class="ring">48</div><div class="name">Signed deals</div><div class="sub">₹53.6L, 90% of it cash</div><div class="conv">85%</div></div>
+    <div class="step"><div class="ring fill">₹40.9L</div><div class="name">Cash collected</div><div class="sub">before the festival</div></div>
+  </div>
+  <div class="formula">90 warm accounts × 53.7% sign = 48.3 deals × ₹1.11L = ₹53.6L signed × 89.8% cash × 85% paid in time = <b>₹40.9L</b></div>
+
+  <div class="three">
+    <div class="card">
+      <h3>Why believe the number</h3><div class="bar"></div>
+      <ul class="dots">
+        <li><b>Measured:</b> 44 warm brands signed 24 deals. 136 cold brands took 86% of outreach and signed none.</li>
+        <li><b>Unchanged:</b> the base keeps those rates. Only warm volume, price (+15%) and terms move.</li>
+      </ul>
+    </div>
+    <div class="card fog">
+      <h3>Who pays, and who we pick</h3><div class="bar"></div>
+      <ul class="dots">
+        <li>Brands that want students to try them: food, mobility, consumer goods, personal care. They paid ₹35k to ₹2L.</li>
+        <li>We chase a brand only with a warm way in, a student product and cash up front.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Why Mumbai, and the clock</h3><div class="bar"></div>
+      <ul class="dots">
+        <li>Brand teams sit here (HUL, P&amp;G, Godrej, Tata), so an introduction is a meeting that week.</li>
+        <li>12 weeks, 16 days from first touch to signature, and 38% of cash signed in the last 30 days.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SLIDE 2 ===================== -->
+<section class="slide">
+  <div class="top">
+    <div class="eyebrow">Where we place our bets</div>
+    <div class="eyebrow grey">₹60k of a ₹75k budget · 250 of 432 team hours</div>
+  </div>
+  <h1 class="sm" style="margin-top:10px">Five bets, ranked by <span class="red">cash per team hour</span>.</h1>
+  <div class="rule" style="margin-top:14px"></div>
+
+  <div class="tbl">
+    <div class="tr s2 th"><div></div><div>The bet and why</div><div>Adds, base</div><div>Costs</div><div>First test · KPI</div><div style="text-align:right">Call</div></div>
+
+    <div class="tr s2 row">
+      <div class="num">1</div>
+      <div class="bet"><b class="name">Renew and refer</b><span>First refusal for past partners at +10%, plus two introductions each. Warm brands signed 55%.</span></div>
+      <div class="adds"><b>+₹11.2L</b><span>stretch +₹16.9L</span></div>
+      <div class="cost"><b>₹12k · 55 h</b><span>weeks 1 to 3</span></div>
+      <div class="test">8 partners in week 1.<br><b>Renewal rate</b></div>
+      <div style="text-align:right"><span class="pill red">DOUBLE DOWN</span></div>
+    </div>
+    <div class="tr s2 row alt">
+      <div class="num">2</div>
+      <div class="bet"><b class="name">Cash-first terms</b><span>50% advance at signing, balance due 14 days out. It works on deals we already win.</span></div>
+      <div class="adds"><b>+₹4.6L</b><span>stretch +₹7.1L</span></div>
+      <div class="cost"><b>₹5k · 30 h</b><span>from week 0</span></div>
+      <div class="test">First 5 contracts.<br><b>Cash received ÷ signed</b></div>
+      <div style="text-align:right"><span class="pill red">DOUBLE DOWN</span></div>
+    </div>
+    <div class="tr s2 row">
+      <div class="num">3</div>
+      <div class="bet"><b class="name">Rate card with scarcity</b><span>Four tiers, one sponsor per category, open slots shown publicly. Prices ran ₹35k to ₹2L.</span></div>
+      <div class="adds"><b>+₹6.2L</b><span>stretch +₹12.2L</span></div>
+      <div class="cost"><b>₹15k · 55 h</b><span>weeks 1 to 2</span></div>
+      <div class="test">12 proposals, split test.<br><b>Average signed deal</b></div>
+      <div style="text-align:right"><span class="pill ink">FUND</span></div>
+    </div>
+    <div class="tr s2 row alt">
+      <div class="num">4</div>
+      <div class="bet"><b class="name">Intro engine</b><span>A named connector per brand. LinkedIn as a second touch on warm deals: 5 of 5 signed.</span></div>
+      <div class="adds"><b>+₹4.4L</b><span>stretch +₹6.4L</span></div>
+      <div class="cost"><b>₹20k · 70 h</b><span>weeks 1 to 8</span></div>
+      <div class="test">26 stalled deals, split.<br><b>Signed per introduction</b></div>
+      <div style="text-align:right"><span class="pill ink">FUND</span></div>
+    </div>
+    <div class="tr s2 row">
+      <div class="num">5</div>
+      <div class="bet"><b class="name">Sponsor a channel</b><span>A named attendee channel plus a results report. Linked deals: ₹1.47L against ₹86k.</span></div>
+      <div class="adds"><b>+₹2.1L</b><span>stretch +₹11.4L</span></div>
+      <div class="cost"><b>₹8k · 40 h</b><span>weeks 3 to 5</span></div>
+      <div class="test">3 pilot pitches.<br><b>Premium over standard</b></div>
+      <div style="text-align:right"><span class="pill line">TEST SMALL</span></div>
+    </div>
+  </div>
+
+  <div class="strip">
+    <div class="card redbg">
+      <h3>Not funding</h3>
+      <p><span class="x">×</span> Cold email at volume: 268 sent, 0 deals. <span class="x">×</span> In-kind beyond real costs. <span class="x">×</span> A title sponsor chased cold. <span class="x">×</span> A multi-festival bundle.</p>
+    </div>
+    <div class="card wash">
+      <h3>How the bets lean on each other</h3>
+      <p>Bet 2 multiplies the rest: without it every other line falls 27%. Bet 1's referrals feed bet 4. Bet 3's card prices bets 1 and 5.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SLIDE 3 ===================== -->
+<section class="slide">
+  <div class="top">
+    <div class="eyebrow">How we know what is working</div>
+    <div class="eyebrow grey">Thresholds re-checked daily on live data</div>
+  </div>
+  <h1 class="sm" style="margin-top:10px">Every bet has a number that says <span class="red">scale, change or stop</span>.</h1>
+  <div class="rule" style="margin-top:14px"></div>
+
+  <div class="tbl" style="margin-top:16px">
+    <div class="tr s3 th"><div>Watch · biggest risk</div><div>First read</div><div><span class="tag sc">Scale if</span></div><div><span class="tag ch">Change if</span></div><div><span class="tag st">Stop if</span></div></div>
+
+    <div class="tr s3 row">
+      <div class="cell"><b class="name">1 · Renewal rate</b><span class="risk">Partners never saw their results.</span></div>
+      <div class="cell when">Day 5: 6 of the first 8 take the meeting.</div>
+      <div class="cell"><b>60%+ renew.</b> Lift the uplift to 15%.</div>
+      <div class="cell"><b>40 to 60%.</b> Hold last edition's price.</div>
+      <div class="cell"><b>Under 40% by week 3.</b> Move the hours to intros.</div>
+    </div>
+    <div class="tr s3 row alt">
+      <div class="cell"><b class="name">2 · Cash received ÷ signed</b><span class="risk">Procurement refuses advances.</span></div>
+      <div class="cell when">First 5 contracts: is the advance accepted?</div>
+      <div class="cell"><b>70%+.</b> Advance becomes the price of exclusivity.</div>
+      <div class="cell"><b>40 to 70%.</b> 30% advance, PO-backed balance.</div>
+      <div class="cell"><b>Under 40%.</b> Net terms, sign by 35 days out.</div>
+    </div>
+    <div class="tr s3 row">
+      <div class="cell"><b class="name">3 · Average signed deal</b><span class="risk">Sticker shock cuts the close rate.</span></div>
+      <div class="cell when">First 12 proposals, half at card price.</div>
+      <div class="cell"><b>₹1.05L or more.</b> Add a title tier.</div>
+      <div class="cell"><b>₹90k to ₹1.05L.</b> Trim 10%, sell add-ons.</div>
+      <div class="cell"><b>Under ₹90k.</b> Back to custom pricing.</div>
+    </div>
+    <div class="tr s3 row alt">
+      <div class="cell"><b class="name">4 · Signed per introduction</b><span class="risk">Connectors dry up.</span></div>
+      <div class="cell when">Week 2: 8 introductions and 6 meetings.</div>
+      <div class="cell"><b>40%+ sign.</b> Recruit more connectors.</div>
+      <div class="cell"><b>25 to 40%.</b> Add a second contact, fix the proposal.</div>
+      <div class="cell"><b>Under 25%.</b> Referrals and inbound only.</div>
+    </div>
+    <div class="tr s3 row">
+      <div class="cell"><b class="name">5 · Premium over standard</b><span class="risk">Promising uplift we cannot prove.</span></div>
+      <div class="cell when">Three pilot pitches by week 5.</div>
+      <div class="cell"><b>2 of 3 pay 30% more.</b> Offer to every category.</div>
+      <div class="cell"><b>Interest, no premium.</b> Sell the report separately.</div>
+      <div class="cell"><b>0 of 3.</b> Park it.</div>
+    </div>
+  </div>
+
+  <div class="proof">
+    <div class="card redbg">
+      <div class="big">Replayed on last edition</div>
+      <h3>The stop rule fires on cold email on 17 February, after 81 sends.</h3>
+      <p>The team sent 143 more over eight weeks. Zero deals. The same rules said scale on creator referrals six days later.</p>
+    </div>
+    <div class="card">
+      <h3>The dashboard and the AI analyst</h3>
+      <p>Soundcheck re-checks every threshold daily and can stand on any past date. The analyst shows the query behind each number, says when the data cannot answer, and drafts owned, dated tasks that save only when a person confirms. <b>Graded on 50 independently derived questions: 47 right first time, 50 after two convention fixes.</b></p>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
