@@ -5,7 +5,7 @@
 | Deliverable | Where |
 |---|---|
 | Three-slide strategy (PDF) | [`deck/Akshat-Karkar-CampusFest-Sponsorship-Strategy.pdf`](deck/Akshat-Karkar-CampusFest-Sponsorship-Strategy.pdf) |
-| Working product | LIVE_URL_PLACEHOLDER (runs locally with one command, see [Setup](#setup)) |
+| Working product | **[soundcheck-rho.vercel.app](https://soundcheck-rho.vercel.app)** (also runs locally with one command, see [Setup](#setup)) |
 | This README | research, assumptions, calculations, sources, framework, setup, tools, limits |
 
 ## The answer in one paragraph
@@ -215,7 +215,7 @@ With `DATABASE_URL` unset the app uses an embedded Postgres (PGlite) stored in `
 
 In the app, **Data** has "Restore the original workbook" (keeps tasks and ledger), "Factory reset" and "Import a workbook" (an edited copy with the same sheets replaces the source tables through the same parser).
 
-**Deploying.** Import the repository into Vercel, attach a Postgres database (Neon from Vercel's Storage tab, or a Supabase connection string) and set `ANTHROPIC_API_KEY` and `DATABASE_URL`. The first request creates the schema and loads the workbook; no migration step is needed.
+**Deploying.** The live version runs on Vercel with a Neon Postgres database. To reproduce it: import the repository into Vercel, attach a Postgres database (Neon from Vercel's Storage tab, or a Supabase connection string) and set `ANTHROPIC_API_KEY` and `DATABASE_URL`. The first request creates the schema and loads the workbook; no migration step is needed.
 
 Environment variables: `ANTHROPIC_API_KEY` (required for the analyst), `ANTHROPIC_MODEL` (default `claude-opus-5-5`), `ANALYST_EFFORT` (default `medium`), `ANALYST_DAILY_LIMIT` (default 600 messages a day), `DATABASE_URL` (optional).
 
